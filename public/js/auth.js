@@ -1064,12 +1064,12 @@ class AuthStudio {
                   <span>⚠️</span> Supabase Signups Disabled (HTTP 422)
                 </div>
                 <div style="color: #F1F5F9; font-size: 12.5px; margin-bottom: 10px;">
-                  Your Supabase project (<strong>zrpchnadazzryovzhiwe</strong>) currently has new user signups disabled in its authentication settings.
+                  Your Supabase project (<strong>vlqgsudxkxgrcnkdneux</strong>) currently has new user signups disabled in its authentication settings.
                 </div>
                 <div style="background: rgba(15, 23, 42, 0.6); padding: 10px 12px; border-radius: 6px; font-size: 12px; border: 1px solid rgba(255, 255, 255, 0.08);">
                   <strong style="color: #38BDF8;">How to enable in 10 seconds:</strong>
                   <ol style="margin: 6px 0 0 18px; padding: 0; color: #CBD5E1; font-size: 12px;">
-                    <li>Open <a href="https://supabase.com/dashboard/project/zrpchnadazzryovzhiwe/auth/providers" target="_blank" rel="noreferrer" style="color: #60A5FA; text-decoration: underline; font-weight: 600;">Supabase Dashboard → Authentication → Providers → Email</a></li>
+                    <li>Open <a href="https://supabase.com/dashboard/project/vlqgsudxkxgrcnkdneux/auth/providers" target="_blank" rel="noreferrer" style="color: #60A5FA; text-decoration: underline; font-weight: 600;">Supabase Dashboard → Authentication → Providers → Email</a></li>
                     <li>Toggle <strong>"Allow new users to sign up"</strong> to <strong>ON (Checked)</strong></li>
                     <li>Click <strong>Save</strong> at the bottom of the Email card, then click Register here again.</li>
                   </ol>

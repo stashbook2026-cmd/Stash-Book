@@ -17,7 +17,7 @@ module.exports = async (req, res) => {
     process.env.SUPABASE_URL ||
     process.env.NEXT_PUBLIC_SUPABASE_URL ||
     process.env.STASHBOOK_SUPABASE_URL ||
-    'https://zrpchnadazzryovzhiwe.supabase.co';
+    'https://vlqgsudxkxgrcnkdneux.supabase.co';
 
   const supabaseAnonKey =
     process.env.SUPABASE_ANON_KEY ||
@@ -25,7 +25,7 @@ module.exports = async (req, res) => {
     process.env.SUPABASE_PUBLISHABLE_KEY ||
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
     process.env.STASHBOOK_SUPABASE_ANON_KEY ||
-    'sb_publishable_auds1ZwZ8kONKB00qozcUw_GTw5WM0k';
+    'sb_publishable_dC7uANC_WrLSlNk45FYPtg_UJZ3xvcb';
 
   const geminiApiKey =
     process.env.GEMINI_API_KEY ||

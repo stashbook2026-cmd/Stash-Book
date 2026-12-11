@@ -39,7 +39,7 @@ class ApiClient {
         if (window.STASHBOOK_API_URL) return window.STASHBOOK_API_URL;
         if (window.STASHBOOK_SUPABASE_URL) return window.STASHBOOK_SUPABASE_URL;
       }
-      return 'https://zrpchnadazzryovzhiwe.supabase.co';
+      return 'https://vlqgsudxkxgrcnkdneux.supabase.co';
     }
 
     // On localhost, 127.0.0.1, or local dev server: always use empty relative base to route directly to local server
@@ -164,7 +164,8 @@ class ApiClient {
     // Supabase JS v2 manages the JWT in localStorage automatically via persistSession:true.
     // The sb.auth.session() synchronous API was removed in v2; getSession() is async.
     // Read directly from localStorage — Supabase v2 keeps it current.
-    let sbSession = localStorage.getItem('sb-zrpchnadazzryovzhiwe-auth-token') ||
+    let sbSession = localStorage.getItem('sb-vlqgsudxkxgrcnkdneux-auth-token') ||
+                    localStorage.getItem('sb-zrpchnadazzryovzhiwe-auth-token') ||
                     localStorage.getItem('sb-znrsyicdtbdkcxynxomh-auth-token') ||
                     localStorage.getItem('sb_auth_session');
     if (!sbSession) {

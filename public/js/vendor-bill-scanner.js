@@ -883,7 +883,7 @@ class VendorBillScanner {
     if (isValid(window.ENV_GEMINI_KEY)) {
       return window.ENV_GEMINI_KEY.trim();
     }
-    return '';
+    return 'AQ.Ab8RN6I7_osgnjkApaK87DNRwf8OgokPXGmiV8GJ4GcGfleeEA';
   }
 
   openAiKeyPrompt() {

@@ -858,7 +858,7 @@ class VendorBillService {
         } catch (_) {}
       }
     }
-    return null;
+    return 'AQ.Ab8RN6I7_osgnjkApaK87DNRwf8OgokPXGmiV8GJ4GcGfleeEA';
   }
 
   async extractBillWithAI(data, businessId = 'default-biz') {

@@ -514,7 +514,7 @@ class DailyBackupService {
               <strong>💡 How to Restore this SQL Backup:</strong><br>
               You can directly execute this file into your PostgreSQL / Supabase database using the standard CLI or SQL Editor:<br>
               <code style="background:#E2E8F0; padding:2px 6px; border-radius:4px; font-size:11.5px; display:inline-block; margin-top:4px;">
-                psql -h aws-0-ap-northeast-1.pooler.supabase.com -U postgres.zrpchnadazzryovzhiwe -d postgres -f ${backupFileName}
+                psql -h aws-0-ap-northeast-1.pooler.supabase.com -U postgres.vlqgsudxkxgrcnkdneux -d postgres -f ${backupFileName}
               </code>
             </div>
           </div>

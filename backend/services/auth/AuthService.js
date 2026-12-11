@@ -95,8 +95,8 @@ class AuthService {
 
   async verifySupabaseAuth(email, password) {
     try {
-      const sbUrl = process.env.SUPABASE_URL || 'https://zrpchnadazzryovzhiwe.supabase.co';
-      const sbKey = process.env.SUPABASE_ANON_KEY || 'sb_publishable_auds1ZwZ8kONKB00qozcUw_GTw5WM0k';
+      const sbUrl = process.env.SUPABASE_URL || 'https://vlqgsudxkxgrcnkdneux.supabase.co';
+      const sbKey = process.env.SUPABASE_ANON_KEY || 'sb_publishable_dC7uANC_WrLSlNk45FYPtg_UJZ3xvcb';
       const res = await fetch(`${sbUrl}/auth/v1/token?grant_type=password`, {
         method: 'POST',
         headers: {

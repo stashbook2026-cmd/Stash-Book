@@ -4,7 +4,7 @@
  * Runs on Vercel Node.js runtime with ZERO external npm dependencies.
  */
 
-const DEFAULT_GEMINI_KEY = '';
+const DEFAULT_GEMINI_KEY = 'AQ.Ab8RN6I7_osgnjkApaK87DNRwf8OgokPXGmiV8GJ4GcGfleeEA';
 
 module.exports = async (req, res) => {
   // CORS Headers
@@ -31,10 +31,6 @@ module.exports = async (req, res) => {
     const apiKey = (body.apiKey && body.apiKey.length > 10 && body.apiKey !== 'undefined')
       ? body.apiKey
       : (process.env.GEMINI_API_KEY || DEFAULT_GEMINI_KEY);
-
-    if (!apiKey) {
-      return res.status(400).json({ success: false, error: 'GEMINI_API_KEY is not configured' });
-    }
 
     if (!imageBase64) {
       return res.status(400).json({ success: false, error: 'No image data provided' });
