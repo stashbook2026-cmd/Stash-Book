@@ -1,0 +1,703 @@
+/* ============================================================ */
+/* StashBook Professional Institutional Print Engine (A4)       */
+/* ============================================================ */
+
+/* On screen: hide print mount completely so it never affects screen layout */
+#print-mount {
+  display: none !important;
+  visibility: hidden !important;
+  position: absolute !important;
+  left: -9999px !important;
+  top: -9999px !important;
+  width: 0 !important;
+  height: 0 !important;
+  overflow: hidden !important;
+}
+
+/* Print Media Styles */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 6mm 8mm 6mm 8mm;
+  }
+
+  /* Reset & hide standard web application elements */
+  html, body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+    font-size: 11px !important;
+    line-height: 1.4 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    height: auto !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Hide app shell, navigation, sidebars, modals, toolbars, toasts */
+  body > *:not(#print-mount),
+  .app-sidebar,
+  .header-bar,
+  .app-main,
+  dialog,
+  .glass-modal,
+  .toast-container,
+  .btn,
+  button,
+  .modal-close-btn,
+  .modal-header,
+  .modal-footer {
+    display: none !important;
+    visibility: hidden !important;
+  }
+
+  /* Display print mount container */
+  #print-mount {
+    display: block !important;
+    visibility: visible !important;
+    position: static !important;
+    left: auto !important;
+    top: auto !important;
+    width: 100% !important;
+    height: auto !important;
+    overflow: visible !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    z-index: 999999 !important;
+  }
+
+  #print-mount * {
+    visibility: visible !important;
+  }
+
+  /* Ensure all interactive dialogs and backdrops are hidden during printing so #print-mount prints cleanly */
+  dialog,
+  .glass-modal,
+  #invoice-preview-modal,
+  #quote-preview-modal {
+    display: none !important;
+    visibility: hidden !important;
+  }
+
+  .printable-invoice-wrapper {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 4px !important;
+    box-shadow: none !important;
+  }
+
+  .inv-table {
+    width: 100% !important;
+    table-layout: fixed !important;
+    border-collapse: collapse !important;
+  }
+
+  .inv-table th, .inv-table td {
+    word-break: break-word !important;
+    white-space: normal !important;
+    overflow: hidden !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .inv-preview-header,
+  .inv-meta-grid,
+  .inv-table,
+  .inv-bottom-section,
+  .inv-words-box,
+  .inv-footer-box,
+  .inv-terms-signatory {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+}
+
+/* ============================================================ */
+/* Institutional Document Styles (Screen & Print High-Fidelity) */
+/* ============================================================ */
+
+/* Printable Document Container */
+.print-doc {
+  width: 100% !important;
+  background: #ffffff !important;
+  color: #0f172a !important;
+  box-sizing: border-box !important;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+  font-size: 11.5px !important;
+  line-height: 1.45 !important;
+}
+
+/* Institutional Header */
+.print-header {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: flex-start !important;
+    border-bottom: 2px solid #059669 !important;
+    padding-bottom: 14px !important;
+    margin-bottom: 16px !important;
+  }
+
+  .print-brand {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+  }
+
+  .print-dp-round,
+  .print-logo-img {
+    width: 58px !important;
+    height: 58px !important;
+    min-width: 58px !important;
+    min-height: 58px !important;
+    max-width: 58px !important;
+    max-height: 58px !important;
+    border-radius: 50% !important;
+    object-fit: cover !important;
+    aspect-ratio: 1 / 1 !important;
+    border: 2px solid #2563eb !important;
+    box-shadow: 0 2px 8px rgba(37, 99, 235, 0.25) !important;
+    background: #ffffff !important;
+    display: block !important;
+    overflow: hidden !important;
+  }
+
+  .print-logo-box {
+    width: 54px !important;
+    height: 54px !important;
+    min-width: 54px !important;
+    min-height: 54px !important;
+    background: #ecfdf5 !important;
+    border: 1.5px solid #10b981 !important;
+    border-radius: 50% !important;
+    aspect-ratio: 1 / 1 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-size: 18px !important;
+    font-weight: 900 !important;
+    color: #059669 !important;
+  }
+
+  .print-company-name {
+    font-size: 20px !important;
+    font-weight: 800 !important;
+    color: #0f172a !important;
+    letter-spacing: -0.4px !important;
+    line-height: 1.15 !important;
+  }
+
+  .print-company-tagline {
+    font-size: 11px !important;
+    color: #059669 !important;
+    font-weight: 600 !important;
+    margin-top: 2px !important;
+  }
+
+  .print-company-info {
+    text-align: right !important;
+    font-size: 10.5px !important;
+    color: #475569 !important;
+    line-height: 1.4 !important;
+  }
+
+  .print-company-info strong {
+    color: #0f172a !important;
+  }
+
+  /* Document Type & Metadata Banner */
+  .print-doc-banner {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    background: #f8fafc !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 8px !important;
+    padding: 10px 14px !important;
+    margin-bottom: 16px !important;
+  }
+
+  .print-doc-title {
+    font-size: 17px !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.5px !important;
+    text-transform: uppercase !important;
+    color: #047857 !important;
+  }
+
+  .print-meta-grid {
+    display: flex !important;
+    gap: 16px !important;
+    align-items: center !important;
+    font-size: 11px !important;
+  }
+
+  .print-meta-item {
+    display: flex !important;
+    flex-direction: column !important;
+  }
+
+  .print-meta-label {
+    font-size: 9.5px !important;
+    text-transform: uppercase !important;
+    font-weight: 700 !important;
+    color: #64748b !important;
+  }
+
+  .print-meta-value {
+    font-weight: 700 !important;
+    color: #0f172a !important;
+    font-family: 'JetBrains Mono', monospace, sans-serif !important;
+  }
+
+  /* Status Badges */
+  .print-badge {
+    display: inline-block !important;
+    padding: 3px 10px !important;
+    border-radius: 999px !important;
+    font-size: 10.5px !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.3px !important;
+  }
+
+  .print-badge-paid { background: #dcfce7 !important; color: #15803d !important; border: 1px solid #86efac !important; }
+  .print-badge-pending { background: #dbeafe !important; color: #1d4ed8 !important; border: 1px solid #93c5fd !important; }
+  .print-badge-overdue { background: #fee2e2 !important; color: #b91c1c !important; border: 1px solid #fca5a5 !important; }
+  .print-badge-partial { background: #fef3c7 !important; color: #b45309 !important; border: 1px solid #fde68a !important; }
+  .print-badge-draft { background: #f1f5f9 !important; color: #475569 !important; border: 1px solid #cbd5e1 !important; }
+
+  /* Two-column Entity Details (Bill To / Bill From) */
+  .print-entity-grid {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 16px !important;
+    margin-bottom: 18px !important;
+  }
+
+  .print-entity-card {
+    background: #ffffff !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 8px !important;
+    padding: 10px 14px !important;
+  }
+
+  .print-entity-header {
+    font-size: 10px !important;
+    font-weight: 800 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.5px !important;
+    color: #059669 !important;
+    margin-bottom: 5px !important;
+  }
+
+  .print-entity-name {
+    font-size: 13.5px !important;
+    font-weight: 700 !important;
+    color: #0f172a !important;
+    margin-bottom: 3px !important;
+  }
+
+  .print-entity-body {
+    font-size: 10.5px !important;
+    color: #475569 !important;
+    line-height: 1.4 !important;
+  }
+
+  /* Printable Financial Data Table */
+  .print-table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    margin-bottom: 18px !important;
+  }
+
+  .print-table thead {
+    display: table-header-group !important;
+  }
+
+  .print-table tr {
+    page-break-inside: avoid !important;
+  }
+
+  .print-table th {
+    background: #f1f5f9 !important;
+    color: #334155 !important;
+    font-size: 10px !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.4px !important;
+    padding: 7px 10px !important;
+    border-top: 1px solid #cbd5e1 !important;
+    border-bottom: 1.5px solid #059669 !important;
+    text-align: left !important;
+  }
+
+  .print-table td {
+    padding: 7px 10px !important;
+    font-size: 10.5px !important;
+    border-bottom: 1px solid #e2e8f0 !important;
+    color: #1e293b !important;
+    vertical-align: top !important;
+  }
+
+  .print-table tr:nth-child(even) td {
+    background: #fafafa !important;
+  }
+
+  .text-right {
+    text-align: right !important;
+  }
+
+  .text-center {
+    text-align: center !important;
+  }
+
+  /* Summary & Financial Calculation Box */
+  .print-summary-container {
+    display: flex !important;
+    justify-content: flex-end !important;
+    margin-bottom: 18px !important;
+    page-break-inside: avoid !important;
+  }
+
+  .print-summary-box {
+    width: 280px !important;
+    background: #f8fafc !important;
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 8px !important;
+    padding: 10px 14px !important;
+  }
+
+  .print-summary-row {
+    display: flex !important;
+    justify-content: space-between !important;
+    padding: 3px 0 !important;
+    font-size: 11px !important;
+    color: #475569 !important;
+  }
+
+  .print-summary-row.total {
+    border-top: 1.5px solid #059669 !important;
+    margin-top: 6px !important;
+    padding-top: 6px !important;
+    font-size: 13.5px !important;
+    font-weight: 800 !important;
+    color: #0f172a !important;
+  }
+
+  .print-summary-row.due {
+    border-top: 1px solid #e2e8f0 !important;
+    margin-top: 4px !important;
+    padding-top: 4px !important;
+    font-weight: 700 !important;
+    color: #dc2626 !important;
+  }
+
+  .print-summary-row.paid {
+    font-weight: 700 !important;
+    color: #059669 !important;
+  }
+
+  /* Bank, Terms, and Signatory Row */
+  .print-footer-grid {
+    display: grid !important;
+    grid-template-columns: 1.3fr 0.9fr !important;
+    gap: 16px !important;
+    margin-top: 18px !important;
+    page-break-inside: avoid !important;
+  }
+
+  .print-terms-card {
+    background: #ffffff !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 8px !important;
+    padding: 10px 12px !important;
+    font-size: 9.5px !important;
+    color: #475569 !important;
+  }
+
+  .print-terms-title {
+    font-size: 10px !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    color: #059669 !important;
+    margin-bottom: 4px !important;
+  }
+
+  .print-signatory-box {
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 8px !important;
+    padding: 12px !important;
+    text-align: center !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+  }
+
+  .print-sign-line {
+    border-bottom: 1px solid #cbd5e1 !important;
+    width: 80% !important;
+    margin: 40px auto 6px auto !important;
+  }
+
+  /* Document Footer */
+  .print-doc-footer {
+    border-top: 1px solid #cbd5e1 !important;
+    padding-top: 8px !important;
+    margin-top: 18px !important;
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    font-size: 9px !important;
+    color: #94a3b8 !important;
+  }
+
+/* ============================================================ */
+/* Mobile Responsive Adaptation for Screen & In-App Preview    */
+/* ============================================================ */
+@media screen and (max-width: 768px) {
+  .print-doc {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    font-size: 11px !important;
+    line-height: 1.4 !important;
+    overflow-x: hidden !important;
+  }
+
+  .print-header {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 12px !important;
+    padding-bottom: 12px !important;
+    margin-bottom: 14px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .print-brand {
+    width: 100% !important;
+  }
+
+  .print-company-name {
+    font-size: 17px !important;
+  }
+
+  .print-company-info {
+    text-align: left !important;
+    font-size: 10.5px !important;
+    width: 100% !important;
+    line-height: 1.4 !important;
+  }
+
+  .print-doc-banner {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 10px !important;
+    padding: 10px 12px !important;
+    margin-bottom: 14px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .print-doc-title {
+    font-size: 14.5px !important;
+    letter-spacing: 0.3px !important;
+    width: 100% !important;
+    word-break: break-word !important;
+    line-height: 1.25 !important;
+  }
+
+  .print-meta-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 8px 10px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .print-meta-item {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 2px !important;
+  }
+
+  .print-meta-label {
+    font-size: 9px !important;
+  }
+
+  .print-meta-value {
+    font-size: 11px !important;
+    word-break: break-word !important;
+  }
+
+  .print-badge {
+    padding: 3px 8px !important;
+    font-size: 9.5px !important;
+    max-width: max-content !important;
+  }
+
+  .print-entity-grid {
+    grid-template-columns: 1fr !important;
+    gap: 10px !important;
+    margin-bottom: 14px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .print-entity-card {
+    width: 100% !important;
+    box-sizing: border-box !important;
+    padding: 10px 12px !important;
+  }
+
+  .print-table {
+    display: block !important;
+    width: 100% !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    margin-bottom: 14px !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 8px !important;
+    box-sizing: border-box !important;
+  }
+
+  .print-table thead,
+  .print-table tbody,
+  .print-table tr {
+    min-width: 480px !important;
+  }
+
+  .print-table th {
+    padding: 6px 8px !important;
+    font-size: 9.5px !important;
+    white-space: nowrap !important;
+  }
+
+  .print-table td {
+    padding: 6px 8px !important;
+    font-size: 10px !important;
+    white-space: nowrap !important;
+  }
+
+  .print-summary-container {
+    justify-content: stretch !important;
+    width: 100% !important;
+    margin-bottom: 14px !important;
+  }
+
+  .print-summary-box {
+    width: 100% !important;
+    box-sizing: border-box !important;
+    padding: 10px 12px !important;
+  }
+
+  .print-summary-row {
+    font-size: 11px !important;
+  }
+
+  .print-summary-row.total {
+    font-size: 13px !important;
+  }
+
+  .print-footer-grid {
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+    margin-top: 14px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .print-terms-card,
+  .print-signatory-box {
+    width: 100% !important;
+    box-sizing: border-box !important;
+    padding: 10px 12px !important;
+  }
+
+  .print-sign-line {
+    margin: 24px auto 6px auto !important;
+  }
+
+  .print-doc-footer {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 4px !important;
+    font-size: 8.5px !important;
+    margin-top: 14px !important;
+    padding-top: 6px !important;
+  }
+}
+
+/* Print Overrides ensuring perfect A4 multi-column desktop print */
+@media print {
+  .print-header {
+    display: flex !important;
+    flex-direction: row !important;
+    justify-content: space-between !important;
+    align-items: flex-start !important;
+  }
+  .print-company-info {
+    text-align: right !important;
+  }
+  .print-doc-banner {
+    display: flex !important;
+    flex-direction: row !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+  }
+  .print-meta-grid {
+    display: flex !important;
+    flex-direction: row !important;
+    gap: 16px !important;
+    align-items: center !important;
+  }
+  .print-entity-grid {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+  }
+  .print-table {
+    display: table !important;
+    width: 100% !important;
+    overflow: visible !important;
+    border: none !important;
+  }
+  .print-table thead, .print-table tbody, .print-table tr {
+    min-width: 0 !important;
+  }
+  .print-summary-container {
+    display: flex !important;
+    justify-content: flex-end !important;
+  }
+  .print-summary-box {
+    width: 280px !important;
+  }
+  .print-footer-grid {
+    display: grid !important;
+    grid-template-columns: 1.3fr 0.9fr !important;
+  }
+  .print-doc-footer {
+    display: flex !important;
+    flex-direction: row !important;
+    justify-content: space-between !important;
+  }
+  .print-doc {
+    page-break-after: avoid !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+  .print-header,
+  .print-doc-banner,
+  .print-entity-grid,
+  .print-table,
+  .print-table tr,
+  .print-summary-container,
+  .print-footer-grid,
+  .print-doc-footer {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+}
+

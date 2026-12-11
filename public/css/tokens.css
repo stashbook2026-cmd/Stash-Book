@@ -1,0 +1,81 @@
+:root {
+  /* 50% White Canvas */
+  --sb-canvas-pure: #FFFFFF;
+  --sb-canvas-subtle: #F8FAFC;
+  --sb-canvas-glass-card: rgba(255, 255, 255, 0.78);
+  --sb-canvas-glass-card-hover: rgba(255, 255, 255, 0.92);
+  --sb-canvas-glass-input: rgba(255, 255, 255, 0.65);
+  --sb-canvas-glass-modal: rgba(255, 255, 255, 0.94);
+  --sb-backdrop-overlay: rgba(15, 23, 42, 0.45);
+
+  /* 30% Emerald Green System */
+  --sb-green-primary: #10B981;
+  --sb-green-hover: #059669;
+  --sb-green-dark: #047857;
+  --sb-green-light: #34D399;
+  --sb-green-tint-glass: rgba(16, 185, 129, 0.08);
+  --sb-green-glow: rgba(52, 211, 153, 0.35);
+  --sb-green-border: rgba(16, 185, 129, 0.25);
+
+  /* 20% Sapphire Blue System */
+  --sb-blue-primary: #2563EB;
+  --sb-blue-hover: #1D4ED8;
+  --sb-blue-dark: #1E3A8A;
+  --sb-blue-subtle: #60A5FA;
+  --sb-blue-tint-glass: rgba(37, 99, 235, 0.08);
+  --sb-blue-shadow: rgba(30, 58, 138, 0.12);
+  --sb-blue-focus: rgba(37, 99, 235, 0.25);
+  --sb-blue-border: rgba(37, 99, 235, 0.25);
+
+  /* Semantic Status Colors */
+  --sb-status-paid-bg: rgba(16, 185, 129, 0.12);
+  --sb-status-paid-text: #059669;
+  --sb-status-pending-bg: rgba(37, 99, 235, 0.10);
+  --sb-status-pending-text: #2563EB;
+  --sb-status-overdue-bg: rgba(239, 68, 68, 0.12);
+  --sb-status-overdue-text: #DC2626;
+  --sb-status-draft-bg: rgba(100, 116, 139, 0.12);
+  --sb-status-draft-text: #475569;
+  --sb-status-partial-bg: rgba(245, 158, 11, 0.12);
+  --sb-status-partial-text: #D97706;
+
+  /* Typography & Neutrals */
+  --sb-text-main: #0F172A;
+  --sb-text-muted: #64748B;
+  --sb-text-subtle: #94A3B8;
+  --sb-text-inverse: #FFFFFF;
+  --sb-border-subtle: rgba(226, 232, 240, 0.8);
+  --sb-border-glass: rgba(255, 255, 255, 0.85);
+
+  /* Dynamic Optics Parameters */
+  --mouse-x: 50%;
+  --mouse-y: 50%;
+  --sb-glass-blur: 16px;
+  --sb-glass-saturate: 180%;
+
+  /* Shadow Elevation System */
+  --sb-shadow-liquid:
+    0 20px 25px -5px var(--sb-blue-shadow),
+    0 8px 10px -6px rgba(16, 185, 129, 0.05),
+    inset 0 1px 1px 0 rgba(255, 255, 255, 0.9);
+  --sb-shadow-liquid-hover:
+    0 25px 35px -5px rgba(30, 58, 138, 0.18),
+    0 12px 18px -6px var(--sb-green-glow),
+    inset 0 1px 2px 0 rgba(255, 255, 255, 1);
+  --sb-shadow-modal:
+    0 25px 50px -12px rgba(15, 23, 42, 0.25),
+    0 0 0 1px rgba(255, 255, 255, 0.8),
+    inset 0 1px 2px rgba(255, 255, 255, 0.95);
+  --sb-shadow-dropdown:
+    0 10px 25px -5px rgba(15, 23, 42, 0.15),
+    0 0 0 1px rgba(255, 255, 255, 0.8);
+
+  /* Transitions */
+  --sb-transition-spring: cubic-bezier(0.16, 1, 0.3, 1);
+  --sb-transition-smooth: all 0.2s ease;
+  --sb-radius-sm: 8px;
+  --sb-radius-md: 12px;
+  --sb-radius-lg: 16px;
+  --sb-radius-xl: 20px;
+  --sb-radius-pill: 9999px;
+}

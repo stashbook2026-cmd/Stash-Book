@@ -1,0 +1,44 @@
+{
+  "name": "stashbook-billing",
+  "version": "1.0.0",
+  "description": "StashBook - Liquid Glass Invoicing & Double-Entry Accounting Platform",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "build": "node scripts/prepare-vercel-build.js",
+    "mobile:build": "node scripts/prepare-vercel-build.js && npx cap sync",
+    "mobile:sync": "npx cap sync",
+    "mobile:android": "npx cap open android",
+    "mobile:ios": "npx cap open ios",
+    "mobile:expo": "npm --prefix mobile run start",
+    "mobile:build:apk": "npm --prefix mobile run build:apk",
+    "mobile:build:aab": "npm --prefix mobile run build:aab"
+  },
+  "keywords": [
+    "billing",
+    "invoicing",
+    "accounting",
+    "quickbooks",
+    "zoho-books",
+    "xero",
+    "wave",
+    "vyapar",
+    "liquid-glass"
+  ],
+  "author": "Antigravity",
+  "license": "MIT",
+  "dependencies": {
+    "@capacitor/android": "^8.5.0",
+    "@capacitor/core": "^8.5.0",
+    "@capacitor/ios": "^8.5.0",
+    "@prisma/client": "^7.10.0",
+    "expo": "^57.0.23",
+    "nodemailer": "^10.0.1",
+    "pg": "^8.23.0",
+    "prisma": "^8.0.0-rc.13"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.5.0"
+  }
+}

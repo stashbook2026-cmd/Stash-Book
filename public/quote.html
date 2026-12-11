@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Commercial Quotation | StashBook Portal</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%232563EB'/><text x='50' y='68' font-size='55' font-weight='900' fill='white' text-anchor='middle'>S</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="/js/supabase-env.js"></script>
+  <script src="/js/supabase-config.js"></script>
+  <script src="/js/vendor/html2pdf.bundle.min.js"></script>
+  <style>
+    :root {
+      --primary: #2563EB;
+      --primary-hover: #1D4ED8;
+      --success: #059669;
+      --success-hover: #047857;
+      --danger: #DC2626;
+      --danger-hover: #B91C1C;
+      --text-main: #0F172A;
+      --text-muted: #64748B;
+      --bg-page: #F8FAFC;
+      --card-bg: #FFFFFF;
+      --border-color: #E2E8F0;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.05);
+      --shadow-md: 0 10px 25px -5px rgba(0,0,0,0.05), 0 8px 10px -6px rgba(0,0,0,0.03);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.5;
+      padding-bottom: 60px;
+    }
+
+    .top-bar {
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--border-color);
+      padding: 14px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand-section {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      width: 36px;
+      height: 36px;
+      background: linear-gradient(135deg, #2563EB, #1D4ED8);
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 17px;
+      letter-spacing: -0.5px;
+    }
+
+    .brand-title {
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--text-main);
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .action-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      padding: 8px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+      text-decoration: none;
+    }
+
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-success:hover { background: var(--success-hover); }
+
+    .btn-danger-outline {
+      background: transparent;
+      color: var(--danger);
+      border-color: #FECACA;
+    }
+    .btn-danger-outline:hover {
+      background: #FEF2F2;
+      border-color: var(--danger);
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--text-main);
+      border-color: var(--border-color);
+    }
+    .btn-outline:hover {
+      background: #F1F5F9;
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .container {
+      max-width: 850px;
+      margin: 32px auto;
+      padding: 0 16px;
+    }
+
+    .quote-paper {
+      background: var(--card-bg);
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-md);
+      padding: 44px;
+      position: relative;
+    }
+
+    .header-grid {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 36px;
+      border-bottom: 1px solid #F1F5F9;
+      padding-bottom: 28px;
+    }
+
+    .company-name {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    .company-details {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      line-height: 1.6;
+      max-width: 360px;
+    }
+
+    .doc-meta {
+      text-align: right;
+    }
+
+    .doc-type-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+    }
+
+    .doc-number {
+      font-size: 15px;
+      font-weight: 700;
+      font-family: monospace;
+      color: var(--text-main);
+      margin-bottom: 12px;
+    }
+
+    .status-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 9999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .status-draft { background: #F1F5F9; color: #475569; }
+    .status-sent { background: #EFF6FF; color: #1D4ED8; }
+    .status-viewed { background: #F0FDF4; color: #15803D; }
+    .status-accepted { background: #DCFCE7; color: #15803D; border: 1px solid #86EFAC; }
+    .status-rejected { background: #FEE2E2; color: #B91C1C; border: 1px solid #FCA5A5; }
+    .status-converted { background: #E0E7FF; color: #4338CA; }
+    .status-expired { background: #FEF3C7; color: #B45309; }
+
+    .dates-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      background: #F8FAFC;
+      border: 1px solid #EDF2F7;
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 28px;
+    }
+
+    .quote-top-ribbon {
+      height: 6px;
+      background: linear-gradient(90deg, #1E40AF 0%, #2563EB 50%, #38BDF8 100%);
+      border-radius: 3px;
+      margin-bottom: 24px;
+    }
+
+    .client-card {
+      background: #F0F7FF;
+      border: 1px solid #BFDBFE;
+      border-left: 4px solid #2563EB;
+      border-radius: 8px;
+      padding: 18px;
+      margin-bottom: 28px;
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: #1D4ED8;
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+    }
+
+    .client-name {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+
+    .client-details {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    table.items-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 28px;
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+
+    table.items-table thead tr {
+      background: #1D4ED8 !important;
+      color: #FFFFFF !important;
+    }
+
+    table.items-table th {
+      background: #1D4ED8 !important;
+      color: #FFFFFF !important;
+      padding: 12px 14px;
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      text-align: left;
+      border: none;
+    }
+
+    table.items-table tbody tr:nth-child(even) {
+      background-color: #F0F9FF !important;
+    }
+
+    table.items-table tbody tr:nth-child(odd) {
+      background-color: #FFFFFF !important;
+    }
+
+    table.items-table td {
+      padding: 12px 14px;
+      font-size: 12.5px;
+      border-bottom: 1px solid #E2E8F0;
+      color: var(--text-main);
+    }
+
+    .totals-wrapper {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 32px;
+    }
+
+    .totals-card {
+      width: 320px;
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 8px;
+      padding: 14px 18px;
+    }
+
+    .totals-row.grand-total {
+      border-top: 2px solid #1D4ED8;
+      font-size: 17px;
+      font-weight: 900;
+      color: #1D4ED8;
+      padding-top: 12px;
+      margin-top: 6px;
+    }
+
+    .totals-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 6px 0;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .totals-row.grand-total {
+      border-top: 2px solid var(--border-color);
+      margin-top: 8px;
+      padding-top: 12px;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .totals-row.grand-total .val {
+      color: var(--primary);
+    }
+
+    .terms-box {
+      background: #F8FAFC;
+      border: 1px solid #EDF2F7;
+      border-radius: 8px;
+      padding: 18px;
+      font-size: 12px;
+      color: #475569;
+      line-height: 1.6;
+    }
+
+    .notification-banner {
+      padding: 14px 18px;
+      border-radius: 8px;
+      margin-bottom: 24px;
+      font-size: 13.5px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .banner-success { background: #DCFCE7; color: #166534; border: 1px solid #86EFAC; }
+    .banner-rejected { background: #FEE2E2; color: #991B1B; border: 1px solid #FCA5A5; }
+
+    .loading-state, .error-state {
+      text-align: center;
+      padding: 80px 20px;
+    }
+
+    .spinner {
+      width: 40px;
+      height: 40px;
+      border: 3px solid #E2E8F0;
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin: 0 auto 16px;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .top-bar { display: none !important; }
+      .container { max-width: 100%; margin: 0; padding: 0; }
+      .quote-paper { border: none; box-shadow: none; padding: 0; }
+    }
+
+    @media (max-width: 640px) {
+      .quote-paper { padding: 20px; }
+      .header-grid { flex-direction: column; gap: 16px; }
+      .doc-meta { text-align: left; }
+      .dates-grid { grid-template-columns: 1fr; }
+      .totals-card { width: 100%; }
+      .top-bar { flex-direction: column; gap: 12px; align-items: flex-start; }
+      .action-controls { width: 100%; justify-content: flex-start; flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Action Bar -->
+  <header class="top-bar">
+    <div class="brand-section">
+      <div class="brand-logo">S</div>
+      <div>
+        <div class="brand-title" id="top-company-name">StashBook Commercial Portal</div>
+        <div class="brand-sub">Client Proposal & Estimate Review</div>
+      </div>
+    </div>
+    <div class="action-controls" id="action-controls">
+      <button class="btn btn-success" id="btn-accept" onclick="respondProposal('accept')">
+        ✓ Accept Proposal
+      </button>
+      <button class="btn btn-danger-outline" id="btn-reject" onclick="respondProposal('reject')">
+        ✕ Decline
+      </button>
+      <button class="btn btn-outline" id="btn-download" onclick="downloadPdf()">
+        📥 Download PDF
+      </button>
+      <button class="btn btn-outline" onclick="window.print()">
+        🖨 Print
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="app-content">
+      <div class="loading-state">
+        <div class="spinner"></div>
+        <p style="color: var(--text-muted); font-size: 14px;">Loading commercial quotation...</p>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    let currentQuote = null;
+    let currentBiz = null;
+
+    function formatCurrency(amount, currency = 'INR') {
+      const num = Number(amount) || 0;
+      const symbol = currency === 'INR' ? '₹' : (currency === 'USD' ? '$' : currency + ' ');
+      return symbol + num.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function getQuoteReference() {
+      // 1. Check URL query params: ?num=est-2026-0006 or ?id=...
+      const params = new URLSearchParams(window.location.search);
+      const qNum = params.get('num') || params.get('id');
+      if (qNum) return qNum;
+
+      // 2. Check URL path: /quote/est-2026-0006
+      const pathParts = window.location.pathname.split('/').filter(Boolean);
+      if (pathParts.length >= 2 && pathParts[0] === 'quote') {
+        return decodeURIComponent(pathParts[1]);
+      }
+      return null;
+    }
+
+    function getApiUrl(path) {
+      let base = '';
+      if (typeof window !== 'undefined') {
+        if (window.STASHBOOK_API_URL) base = window.STASHBOOK_API_URL;
+        else if (window.VITE_API_URL) base = window.VITE_API_URL;
+      }
+      return base ? `${base}${path}` : path;
+    }
+
+    function getApiHeaders(customHeaders = {}) {
+      return { ...customHeaders };
+    }
+
+    async function loadQuotation() {
+      const ref = getQuoteReference();
+      const contentEl = document.getElementById('app-content');
+
+      if (!ref) {
+        contentEl.innerHTML = `
+          <div class="error-state">
+            <h2 style="color: var(--text-main); font-size: 20px; margin-bottom: 8px;">Quotation Reference Not Found</h2>
+            <p style="color: var(--text-muted); font-size: 13.5px;">The link appears to be incomplete. Please request a valid proposal link.</p>
+          </div>
+        `;
+        return;
+      }
+
+      let quoteFound = null;
+      let bizFound = {};
+
+      // 1. Direct Supabase Query
+      const sb = window.supabaseClient;
+      if (sb) {
+        try {
+          const { data: qData, error: qErr } = await sb
+            .from('quotations')
+            .select('*, quotation_items(*)')
+            .or(`estimate_number.ilike.${ref},id.eq.${ref}`)
+            .maybeSingle();
+
+          if (!qErr && qData) {
+            quoteFound = {
+              id: qData.id,
+              estimateNumber: qData.estimate_number,
+              clientName: qData.client_name,
+              dateIssued: qData.date_issued,
+              validUntil: qData.valid_until,
+              currency: qData.currency || 'USD',
+              subtotal: Number(qData.subtotal || 0),
+              discountPercent: Number(qData.discount_percent || 0),
+              discountAmount: Number(qData.discount_amount || 0),
+              taxRate: Number(qData.tax_rate || 0),
+              taxAmount: Number(qData.tax_amount || 0),
+              totalAmount: Number(qData.total_amount || 0),
+              status: qData.status || 'sent',
+              notes: qData.notes || '',
+              terms: qData.terms || '',
+              items: (qData.quotation_items || []).map(it => ({
+                id: it.id,
+                name: it.name,
+                description: it.description || '',
+                quantity: Number(it.quantity || 1),
+                unit: it.unit || 'pcs',
+                price: Number(it.price || 0),
+                taxRate: Number(it.tax_rate || 0),
+                total: Number(it.total || 0)
+              }))
+            };
+
+            if (qData.business_id) {
+              const { data: bData } = await sb.from('businesses').select('*').eq('id', qData.business_id).maybeSingle();
+              if (bData) bizFound = bData;
+            }
+          }
+        } catch (e) {
+          console.warn('[QuotePortal] Supabase query note:', e.message);
+        }
+      }
+
+      // 2. Client-side LocalStorage fallback
+      if (!quoteFound) {
+        try {
+          const localQuotes = JSON.parse(localStorage.getItem('stashbook_estimates_local') || '[]');
+          const cleanRef = ref.toLowerCase();
+          const match = localQuotes.find(q =>
+            (q.estimateNumber && q.estimateNumber.toLowerCase() === cleanRef) ||
+            (q.id && q.id.toLowerCase() === cleanRef)
+          );
+          if (match) quoteFound = match;
+        } catch (_) {}
+      }
+
+      if (!quoteFound) {
+        try {
+          const fullState = JSON.parse(localStorage.getItem('stashbook_enterprise_data_v2') || '{}');
+          if (fullState.company) bizFound = fullState.company;
+          if (Array.isArray(fullState.estimates)) {
+            const cleanRef = ref.toLowerCase();
+            const match = fullState.estimates.find(q =>
+              (q.estimateNumber && q.estimateNumber.toLowerCase() === cleanRef) ||
+              (q.id && q.id.toLowerCase() === cleanRef)
+            );
+            if (match) quoteFound = match;
+          }
+        } catch (_) {}
+      }
+
+      if (!quoteFound) {
+        contentEl.innerHTML = `
+          <div class="error-state">
+            <h2 style="color: var(--text-main); font-size: 20px; margin-bottom: 8px;">Quotation Not Found</h2>
+            <p style="color: var(--text-muted); font-size: 13.5px;">The requested quotation "${ref}" does not exist or has been removed.</p>
+          </div>
+        `;
+        return;
+      }
+
+      currentQuote = quoteFound;
+      currentBiz = bizFound || {};
+      renderQuotation();
+    }
+
+    function renderQuotation() {
+      const q = currentQuote;
+      const b = currentBiz;
+      const contentEl = document.getElementById('app-content');
+      const curr = q.currency || b.currency || 'INR';
+
+      if (b.name) {
+        document.getElementById('top-company-name').textContent = b.name;
+        document.title = 'Quotation ' + q.estimateNumber + ' - ' + b.name;
+      }
+
+      const statusKey = (q.status || 'draft').toLowerCase();
+      const statusClass = 'status-' + statusKey;
+      const statusLabel = {
+        draft: 'Draft',
+        sent: 'Sent',
+        viewed: 'Viewed',
+        accepted: 'Proposal Accepted',
+        rejected: 'Declined',
+        converted: 'Converted to Invoice',
+        expired: 'Expired'
+      }[statusKey] || statusKey.toUpperCase();
+
+      // Update Top Action Buttons state
+      const btnAccept = document.getElementById('btn-accept');
+      const btnReject = document.getElementById('btn-reject');
+      if (statusKey === 'accepted') {
+        if (btnAccept) { btnAccept.disabled = true; btnAccept.textContent = '✓ Accepted'; }
+        if (btnReject) btnReject.style.display = 'none';
+      } else if (statusKey === 'rejected') {
+        if (btnAccept) btnAccept.style.display = 'none';
+        if (btnReject) { btnReject.disabled = true; btnReject.textContent = 'Declined'; }
+      } else if (statusKey === 'converted') {
+        if (btnAccept) { btnAccept.disabled = true; btnAccept.textContent = 'Converted'; }
+        if (btnReject) btnReject.style.display = 'none';
+      }
+
+      const itemsRows = (q.items || []).map(function(it, idx) {
+        return '<tr>' +
+          '<td style="color: var(--text-muted); font-size: 12px; width: 30px;">' + (idx + 1) + '</td>' +
+          '<td><div style="font-weight: 700; color: var(--text-main);">' + (it.name || 'Item') + '</div>' +
+          (it.description ? '<div style="font-size: 11.5px; color: var(--text-muted); margin-top: 2px;">' + it.description + '</div>' : '') +
+          '</td>' +
+          '<td style="font-family: monospace; font-size: 11.5px; color: var(--text-muted);">' + (it.hsnSac || '—') + '</td>' +
+          '<td style="text-align: center;">' + it.quantity + ' ' + (it.unit || '') + '</td>' +
+          '<td style="text-align: right;">' + formatCurrency(it.price, curr) + '</td>' +
+          '<td style="text-align: center; color: var(--text-muted); font-size: 12px;">' + it.taxRate + '%</td>' +
+          '<td style="text-align: right; font-weight: 700;">' + formatCurrency(it.total, curr) + '</td>' +
+        '</tr>';
+      }).join('');
+
+      contentEl.innerHTML = `
+        <div class="quote-paper" id="quote-printable">
+          ` + (statusKey === 'accepted' ? `
+            <div class="notification-banner banner-success">
+              <span>✓</span>
+              <span>This commercial proposal was officially accepted on ` + (q.updatedAt ? new Date(q.updatedAt).toLocaleDateString() : 'file') + `.</span>
+            </div>
+          ` : '') + `
+          ` + (statusKey === 'rejected' ? `
+            <div class="notification-banner banner-rejected">
+              <span>✕</span>
+              <span>This proposal was declined.</span>
+            </div>
+          ` : '') + `
+
+          <div class="quote-top-ribbon"></div>
+          <div class="header-grid">
+            <div style="display: flex; align-items: center; gap: 14px;">
+              ` + (b.logoUrl ? `<img src="${b.logoUrl}" alt="Logo" class="print-dp-round" style="width: 65px; height: 65px; min-width: 65px; min-height: 65px; border-radius: 50% !important; object-fit: cover; border: 2.5px solid #2563EB; display: block; box-shadow: 0 4px 12px rgba(37,99,235,0.2);">` : '') + `
+              <div>
+                <div class="company-name">` + (b.name || 'Commercial Supplier') + `</div>
+                <div class="company-details">
+                  ` + (b.address ? `<div>` + b.address + `</div>` : '') + `
+                  ` + (b.taxId ? `<div><strong>Tax ID / GSTIN:</strong> ` + b.taxId + `</div>` : '') + `
+                  ` + (b.email ? `<div>Email: ` + b.email + `</div>` : '') + `
+                  ` + (b.phone ? `<div>Phone: ` + b.phone + `</div>` : '') + `
+                </div>
+              </div>
+            </div>
+            <div class="doc-meta">
+              <div class="doc-type-title">COMMERCIAL QUOTATION</div>
+              <div class="doc-number">` + q.estimateNumber + `</div>
+              <div><span class="status-badge ` + statusClass + `">` + statusLabel + `</span></div>
+            </div>
+          </div>
+
+          <div class="client-card">
+            <div class="section-label">Prepared For Client</div>
+            <div class="client-name">` + (q.clientName || 'Valued Customer') + `</div>
+            <div class="client-details">
+              ` + (q.clientAddress ? `<div>` + q.clientAddress + `</div>` : '') + `
+              ` + (q.clientEmail ? `<div>Email: ` + q.clientEmail + `</div>` : '') + `
+              ` + (q.clientPhone ? `<div>Phone: ` + q.clientPhone + `</div>` : '') + `
+            </div>
+          </div>
+
+          <div class="dates-grid">
+            <div>
+              <div class="section-label">Date Issued</div>
+              <div style="font-weight: 700; font-size: 14px;">` + (q.dateIssued || '—') + `</div>
+            </div>
+            <div>
+              <div class="section-label">Proposal Valid Until</div>
+              <div style="font-weight: 700; font-size: 14px; color: var(--primary);">` + (q.validUntil || '30 days from issue') + `</div>
+            </div>
+          </div>
+
+          <div style="overflow-x: auto; -webkit-overflow-scrolling: touch; margin-bottom: 24px;">
+            <table class="items-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Item & Description</th>
+                  <th>HSN/SAC</th>
+                  <th style="text-align: center;">Qty</th>
+                  <th style="text-align: right;">Unit Price</th>
+                  <th style="text-align: center;">Tax</th>
+                  <th style="text-align: right;">Amount</th>
+                </tr>
+              </thead>
+              <tbody>
+                ` + (itemsRows || `<tr><td colspan="7" style="text-align:center; padding: 24px; color: var(--text-muted);">No itemized lines.</td></tr>`) + `
+              </tbody>
+            </table>
+          </div>
+
+          <div class="totals-wrapper">
+            <div class="totals-card">
+              <div class="totals-row">
+                <span>Subtotal</span>
+                <span>` + formatCurrency(q.subtotal, curr) + `</span>
+              </div>
+              ` + (q.discountAmount > 0 ? `
+                <div class="totals-row" style="color: var(--success);">
+                  <span>Discount</span>
+                  <span>-` + formatCurrency(q.discountAmount, curr) + `</span>
+                </div>
+              ` : '') + `
+              <div class="totals-row">
+                <span>Estimated Tax</span>
+                <span>+` + formatCurrency(q.taxAmount, curr) + `</span>
+              </div>
+              <div class="totals-row grand-total">
+                <span>Total Proposal</span>
+                <span class="val">` + formatCurrency(q.totalAmount, curr) + `</span>
+              </div>
+            </div>
+          </div>
+
+          ` + ((q.terms || q.notes) ? `
+            <div class="terms-box">
+              ` + (q.notes ? `<div style="margin-bottom: 8px;"><strong>Notes:</strong> ` + q.notes + `</div>` : '') + `
+              ` + (q.terms ? `<div><strong>Terms & Conditions:</strong><br/>` + q.terms + `</div>` : '') + `
+            </div>
+          ` : '') + `
+
+          <div style="margin-top: 24px; padding: 12px 18px; background: linear-gradient(135deg, #F0F7FF 0%, #E0F2FE 100%); border: 1.5px solid #BFDBFE; border-radius: 10px; display: flex; justify-content: space-between; align-items: center; font-size: 11px; font-weight: 800; color: #1D4ED8; text-transform: uppercase; letter-spacing: 0.5px; flex-wrap: wrap; gap: 8px;">
+            <span>⚡ Powered by <strong>StashBook</strong> • Official Verified Document</span>
+            <span>Quotation Ref: ` + (q.estimateNumber || q.id || 'EST') + `</span>
+          </div>
+        </div>
+      `;
+    }
+
+    async function respondProposal(action) {
+      if (!currentQuote) return;
+      const confirmMsg = action === 'accept'
+        ? 'Do you confirm acceptance of this commercial quotation?'
+        : 'Do you wish to decline this proposal?';
+      if (!confirm(confirmMsg)) return;
+
+      const newStatus = action === 'accept' ? 'accepted' : 'rejected';
+      currentQuote.status = newStatus;
+      currentQuote.updatedAt = new Date().toISOString();
+
+      // 1. Direct Supabase update
+      const sb = window.supabaseClient;
+      if (sb && currentQuote.id) {
+        try {
+          await sb.from('quotations').update({ status: newStatus, updated_at: new Date().toISOString() }).eq('id', currentQuote.id);
+        } catch (e) {
+          console.warn('[QuotePortal] Supabase status update note:', e.message);
+        }
+      }
+
+      // 2. Local storage update
+      try {
+        const localQuotes = JSON.parse(localStorage.getItem('stashbook_estimates_local') || '[]');
+        const idx = localQuotes.findIndex(q => q.id === currentQuote.id || q.estimateNumber === currentQuote.estimateNumber);
+        if (idx >= 0) {
+          localQuotes[idx].status = newStatus;
+          localStorage.setItem('stashbook_estimates_local', JSON.stringify(localQuotes));
+        }
+      } catch (_) {}
+
+      try {
+        const fullState = JSON.parse(localStorage.getItem('stashbook_enterprise_data_v2') || '{}');
+        if (Array.isArray(fullState.estimates)) {
+          const idx = fullState.estimates.findIndex(q => q.id === currentQuote.id || q.estimateNumber === currentQuote.estimateNumber);
+          if (idx >= 0) {
+            fullState.estimates[idx].status = newStatus;
+            localStorage.setItem('stashbook_enterprise_data_v2', JSON.stringify(fullState));
+          }
+        }
+      } catch (_) {}
+
+      renderQuotation();
+      alert(action === 'accept' ? 'Thank you! The proposal has been accepted.' : 'Proposal declined.');
+    }
+
+    async function downloadPdf() {
+      if (!currentQuote) return;
+      const filename = 'Quotation-' + (currentQuote.estimateNumber || 'EST') + '.pdf';
+
+      // 1. Direct Server Binary Vector PDF download (White & Royal Blue Corporate ISO 32000-1)
+      try {
+        const backendUrl = `/api/documents/pdf/quotation/${encodeURIComponent(currentQuote.id || currentQuote.estimateNumber)}`;
+        const res = await fetch(backendUrl);
+        if (res.ok) {
+          const pdfBlob = await res.blob();
+          if (pdfBlob && pdfBlob.size > 1000) {
+            const blobUrl = URL.createObjectURL(pdfBlob);
+            const a = document.createElement('a');
+            a.style.display = 'none';
+            a.href = blobUrl;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            setTimeout(() => {
+              if (a.parentNode) a.parentNode.removeChild(a);
+              setTimeout(() => URL.revokeObjectURL(blobUrl), 10000);
+            }, 2000);
+            return;
+          }
+        }
+      } catch (_) {}
+
+      const element = document.getElementById('quote-printable');
+      if (!element) return;
+
+      const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) || window.innerWidth <= 768;
+
+      if (window.html2pdf) {
+        try {
+          const opt = {
+            margin: [8, 8, 8, 8],
+            filename: filename,
+            image: { type: 'jpeg', quality: 0.98 },
+            html2canvas: { scale: 2, useCORS: true, logging: false },
+            jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+          };
+
+          const worker = window.html2pdf().set(opt).from(element);
+          const pdfBlob = await worker.output('blob');
+
+          // 1. Direct Anchor Blob download
+          const blobUrl = URL.createObjectURL(pdfBlob);
+          const a = document.createElement('a');
+          a.style.display = 'none';
+          a.href = blobUrl;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          setTimeout(() => {
+            if (a.parentNode) a.parentNode.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(blobUrl), 10000);
+          }, 2000);
+
+          // 2. Data URL download fallback for Android WebViews
+          const reader = new FileReader();
+          reader.onloadend = () => {
+            try {
+              const a64 = document.createElement('a');
+              a64.style.display = 'none';
+              a64.href = reader.result;
+              a64.download = filename;
+              document.body.appendChild(a64);
+              a64.click();
+              setTimeout(() => { if (a64.parentNode) a64.parentNode.removeChild(a64); }, 2000);
+            } catch (_) {}
+          };
+          reader.readAsDataURL(pdfBlob);
+        } catch (err) {
+          console.warn('html2pdf error:', err);
+          window.print();
+        }
+      } else {
+        window.print();
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', loadQuotation);
+  </script>
+</body>
+</html>

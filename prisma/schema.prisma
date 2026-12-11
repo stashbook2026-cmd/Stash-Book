@@ -1,0 +1,455 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Business {
+  id                   String               @id @default(cuid())
+  name                 String
+  tagline              String?
+  logoUrl              String?
+  taxId                String?              // GSTIN
+  panNo                String?
+  email                String?
+  phone                String?
+  address              String?
+  website              String?
+  currency             String               @default("USD")
+  currencySymbol       String               @default("$")
+  defaultTaxRate       Decimal              @default(18.00) @db.Decimal(15, 2)
+  bankDetails          Json?
+  invoiceNotesDefault  String?
+  termsDefault         String?
+  createdAt            DateTime             @default(now())
+  updatedAt            DateTime             @updatedAt
+
+  users                User[]
+  clients              Client[]
+  vendors              Vendor[]
+  products             Product[]
+  productCategories    ProductCategory[]
+  invoices             Invoice[]
+  quotations           Quotation[]
+  vendorBills          VendorBill[]
+  expenses             Expense[]
+  payments             Payment[]
+  paymentTransactions  PaymentTransaction[]
+  paymentLinks         PaymentLink[]
+  auditLogs            AuditLog[]
+
+  @@map("businesses")
+}
+
+model User {
+  id           String    @id @default(cuid())
+  businessId   String?
+  business     Business? @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  email        String    @unique
+  passwordHash String?
+  name         String?
+  role         String    @default("OWNER")
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  @@map("users")
+}
+
+model Client {
+  id                 String      @id
+  businessId         String?
+  business           Business?   @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  name               String
+  companyName        String?
+  email              String?
+  phone              String?
+  whatsappNumber     String?
+  billingAddress     String?
+  shippingAddress    String?
+  taxId              String?
+  notes              String?
+  status             String      @default("active")
+  outstandingBalance Decimal     @default(0.00) @db.Decimal(15, 2)
+  createdAt          DateTime    @default(now())
+  updatedAt          DateTime    @updatedAt
+
+  invoices           Invoice[]
+  quotations         Quotation[]
+
+  @@map("clients")
+}
+
+model Vendor {
+  id                 String       @id
+  businessId         String?
+  business           Business?    @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  name               String
+  companyName        String?
+  email              String?
+  phone              String?
+  taxId              String?
+  address            String?
+  status             String       @default("active")
+  outstandingBalance Decimal      @default(0.00) @db.Decimal(15, 2)
+  createdAt          DateTime     @default(now())
+  updatedAt          DateTime     @updatedAt
+
+  vendorBills        VendorBill[]
+  expenses           Expense[]
+
+  @@map("vendors")
+}
+
+model ProductCategory {
+  id          String    @id @default(cuid())
+  businessId  String?
+  business    Business? @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  name        String
+  description String?
+  createdAt   DateTime  @default(now())
+
+  @@map("product_categories")
+}
+
+model ProductUnit {
+  id        String   @id @default(cuid())
+  name      String
+  symbol    String
+  createdAt DateTime @default(now())
+
+  @@map("product_units")
+}
+
+model Product {
+  id              String            @id
+  businessId      String?
+  business        Business?         @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  name            String
+  sku             String?
+  hsnSac          String?
+  type            String            @default("GOODS")
+  sellingPrice    Decimal           @default(0.00) @db.Decimal(15, 2)
+  purchasePrice   Decimal           @default(0.00) @db.Decimal(15, 2)
+  stockQuantity   Decimal           @default(0.00) @db.Decimal(15, 2)
+  minStockLevel   Decimal           @default(0.00) @db.Decimal(15, 2)
+  unit            String?           @default("pcs")
+  category        String?
+  isActive        Boolean           @default(true)
+  createdAt       DateTime          @default(now())
+  updatedAt       DateTime          @updatedAt
+
+  stockMovements  StockMovement[]
+  invoiceItems    InvoiceItem[]
+  quotationItems  QuotationItem[]
+  vendorBillItems VendorBillItem[]
+
+  @@map("products")
+}
+
+model StockMovement {
+  id             String   @id @default(cuid())
+  businessId     String?
+  productId      String
+  product        Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  quantityChange Decimal  @db.Decimal(15, 2)
+  resultingStock Decimal  @db.Decimal(15, 2)
+  type           String   // PURCHASE, SALE, ADJUSTMENT, INITIAL
+  referenceType  String?  // INVOICE, BILL, MANUAL
+  referenceId    String?
+  notes          String?
+  createdAt      DateTime @default(now())
+
+  @@map("stock_movements")
+}
+
+model Invoice {
+  id                  String               @id
+  businessId          String?
+  business            Business?            @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  clientId            String?
+  client              Client?              @relation(fields: [clientId], references: [id], onDelete: SetNull)
+  clientName          String?
+  invoiceNumber       String               @unique
+  dateIssued          String
+  dueDate             String?
+  currency            String               @default("USD")
+  subtotal            Decimal              @default(0.00) @db.Decimal(15, 2)
+  discountPercent     Decimal              @default(0.00) @db.Decimal(15, 2)
+  discountAmount      Decimal              @default(0.00) @db.Decimal(15, 2)
+  taxRate             Decimal              @default(18.00) @db.Decimal(15, 2)
+  taxAmount           Decimal              @default(0.00) @db.Decimal(15, 2)
+  taxBreakdown        Json?
+  totalAmount         Decimal              @default(0.00) @db.Decimal(15, 2)
+  amountPaid          Decimal              @default(0.00) @db.Decimal(15, 2)
+  balanceDue          Decimal              @default(0.00) @db.Decimal(15, 2)
+  status              String               @default("pending")
+  paymentMode         String?
+  notes               String?
+  terms               String?
+  quotationId         String?
+  quotationNumber     String?
+  createdAt           DateTime             @default(now())
+  updatedAt           DateTime             @updatedAt
+
+  items               InvoiceItem[]
+  payments            Payment[]
+  paymentTransactions PaymentTransaction[]
+  paymentLinks        PaymentLink[]
+
+  @@map("invoices")
+}
+
+model InvoiceItem {
+  id              String   @id @default(cuid())
+  invoiceId       String
+  invoice         Invoice  @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
+  productId       String?
+  product         Product? @relation(fields: [productId], references: [id], onDelete: SetNull)
+  name            String
+  description     String?
+  hsnSac          String?
+  quantity        Decimal  @default(1.00) @db.Decimal(15, 2)
+  unit            String?  @default("pcs")
+  price           Decimal  @default(0.00) @db.Decimal(15, 2)
+  taxRate         Decimal  @default(18.00) @db.Decimal(15, 2)
+  discountPercent Decimal  @default(0.00) @db.Decimal(15, 2)
+  total           Decimal  @default(0.00) @db.Decimal(15, 2)
+  sortOrder       Int      @default(0)
+
+  @@map("invoice_items")
+}
+
+model Quotation {
+  id                     String          @id
+  businessId             String?
+  business               Business?       @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  clientId               String?
+  client                 Client?         @relation(fields: [clientId], references: [id], onDelete: SetNull)
+  clientName             String?
+  estimateNumber         String          @unique
+  dateIssued             String
+  validUntil             String?
+  currency               String          @default("USD")
+  subtotal               Decimal         @default(0.00) @db.Decimal(15, 2)
+  discountPercent        Decimal         @default(0.00) @db.Decimal(15, 2)
+  discountAmount         Decimal         @default(0.00) @db.Decimal(15, 2)
+  taxRate                Decimal         @default(18.00) @db.Decimal(15, 2)
+  taxAmount              Decimal         @default(0.00) @db.Decimal(15, 2)
+  taxBreakdown           Json?
+  totalAmount            Decimal         @default(0.00) @db.Decimal(15, 2)
+  status                 String          @default("draft")
+  convertedInvoiceId     String?
+  convertedInvoiceNumber String?
+  convertedAt            DateTime?
+  notes                  String?
+  terms                  String?
+  createdAt              DateTime        @default(now())
+  updatedAt              DateTime        @updatedAt
+
+  items                  QuotationItem[]
+
+  @@map("quotations")
+}
+
+model QuotationItem {
+  id              String    @id @default(cuid())
+  quotationId     String
+  quotation       Quotation @relation(fields: [quotationId], references: [id], onDelete: Cascade)
+  productId       String?
+  product         Product?  @relation(fields: [productId], references: [id], onDelete: SetNull)
+  name            String
+  description     String?
+  hsnSac          String?
+  quantity        Decimal   @default(1.00) @db.Decimal(15, 2)
+  unit            String?   @default("pcs")
+  price           Decimal   @default(0.00) @db.Decimal(15, 2)
+  taxRate         Decimal   @default(18.00) @db.Decimal(15, 2)
+  discountPercent Decimal   @default(0.00) @db.Decimal(15, 2)
+  total           Decimal   @default(0.00) @db.Decimal(15, 2)
+  sortOrder       Int       @default(0)
+
+  @@map("quotation_items")
+}
+
+model VendorBill {
+  id          String           @id
+  businessId  String?
+  business    Business?        @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  vendorId    String?
+  vendor      Vendor?          @relation(fields: [vendorId], references: [id], onDelete: SetNull)
+  vendorName  String?
+  billNumber  String           @unique
+  billDate    String
+  dueDate     String?
+  currency    String           @default("USD")
+  subtotal    Decimal          @default(0.00) @db.Decimal(15, 2)
+  taxAmount   Decimal          @default(0.00) @db.Decimal(15, 2)
+  totalAmount Decimal          @default(0.00) @db.Decimal(15, 2)
+  amountPaid  Decimal          @default(0.00) @db.Decimal(15, 2)
+  balanceDue  Decimal          @default(0.00) @db.Decimal(15, 2)
+  status      String           @default("pending")
+  category    String?
+  notes       String?
+  paymentMode String?
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+
+  items       VendorBillItem[]
+  payments    Payment[]
+
+  @@map("vendor_bills")
+}
+
+model VendorBillItem {
+  id           String     @id @default(cuid())
+  vendorBillId String
+  vendorBill   VendorBill @relation(fields: [vendorBillId], references: [id], onDelete: Cascade)
+  productId    String?
+  product      Product?   @relation(fields: [productId], references: [id], onDelete: SetNull)
+  description  String?
+  quantity     Decimal    @default(1.00) @db.Decimal(15, 2)
+  price        Decimal    @default(0.00) @db.Decimal(15, 2)
+  taxRate      Decimal    @default(18.00) @db.Decimal(15, 2)
+  total        Decimal    @default(0.00) @db.Decimal(15, 2)
+  sortOrder    Int        @default(0)
+
+  @@map("vendor_bill_items")
+}
+
+model ExpenseCategory {
+  id          String   @id @default(cuid())
+  name        String
+  description String?
+  createdAt   DateTime @default(now())
+
+  @@map("expense_categories")
+}
+
+model Expense {
+  id              String    @id
+  businessId      String?
+  business        Business? @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  expenseNumber   String    @unique
+  date            String
+  amount          Decimal   @default(0.00) @db.Decimal(15, 2)
+  taxAmount       Decimal   @default(0.00) @db.Decimal(15, 2)
+  category        String
+  vendorId        String?
+  vendor          Vendor?   @relation(fields: [vendorId], references: [id], onDelete: SetNull)
+  vendorName      String?
+  paymentMode     String?
+  referenceNumber String?
+  description     String?
+  status          String    @default("paid")
+  receiptUrl      String?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  @@map("expenses")
+}
+
+model Payment {
+  id                 String      @id
+  businessId         String?
+  business           Business?   @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  paymentNumber      String
+  referenceType      String      // invoice, vendor_bill
+  referenceId        String?
+  referenceNumber    String?
+  invoiceId          String?
+  invoice            Invoice?    @relation(fields: [invoiceId], references: [id], onDelete: SetNull)
+  vendorBillId       String?
+  vendorBill         VendorBill? @relation(fields: [vendorBillId], references: [id], onDelete: SetNull)
+  clientOrVendorId   String?
+  clientOrVendorName String?
+  amount             Decimal     @default(0.00) @db.Decimal(15, 2)
+  paymentDate        String
+  paymentMode        String?
+  transactionRef     String?
+  notes              String?
+  createdAt          DateTime    @default(now())
+
+  @@map("payments")
+}
+
+model PaymentTransaction {
+  id            String    @id
+  businessId    String?
+  business      Business? @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  invoiceId     String?
+  invoice       Invoice?  @relation(fields: [invoiceId], references: [id], onDelete: SetNull)
+  invoiceNumber String?
+  amount        Decimal   @default(0.00) @db.Decimal(15, 2)
+  currency      String    @default("INR")
+  gateway       String
+  status        String    @default("pending")
+  orderId       String?
+  paymentId     String?
+  method        String?   @default("Online")
+  customer      Json?
+  linkId        String?
+  metadata      Json?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  @@map("payment_transactions")
+}
+
+model PaymentLink {
+  linkId        String    @id
+  businessId    String?
+  business      Business? @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  invoiceId     String?
+  invoice       Invoice?  @relation(fields: [invoiceId], references: [id], onDelete: SetNull)
+  invoiceNumber String?
+  gateway       String
+  url           String
+  amount        Decimal   @default(0.00) @db.Decimal(15, 2)
+  currency      String    @default("INR")
+  status        String    @default("active")
+  expiresAt     DateTime?
+  createdAt     DateTime  @default(now())
+
+  @@map("payment_links")
+}
+
+model ProcessedWebhook {
+  eventId     String   @id
+  gateway     String
+  eventType   String?
+  details     Json?
+  processedAt DateTime @default(now())
+
+  @@map("processed_webhooks")
+}
+
+model Communication {
+  id               String   @id
+  timestamp        DateTime @default(now())
+  channel          String
+  type             String
+  recipient        String
+  status           String   @default("delivered")
+  referenceId      String?
+  details          String?
+  providerResponse Json?
+
+  @@map("communications")
+}
+
+model AuditLog {
+  id         String    @id @default(cuid())
+  businessId String?
+  business   Business? @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  userId     String?
+  action     String
+  entityType String
+  entityId   String?
+  details    Json?
+  createdAt  DateTime  @default(now())
+
+  @@map("audit_logs")
+}

@@ -1,0 +1,66 @@
+# Dependencies
+node_modules/
+backend/node_modules/
+
+# Production builds
+dist/
+build/
+backend/dist/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+!.env.supabase.example
+supabase/.env.local
+backend/.env
+backend/.env.*
+!backend/.env.example
+
+# Local database, runtime and backup data
+data/*
+!data/.gitkeep
+backend/data/backups/
+*.db
+*.sqlite
+*.sqlite3
+*.backup
+*.sql
+backend/services/backup/last_backup_status.json
+
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Test and coverage output
+coverage/
+.nyc_output/
+
+# Netlify local files
+.netlify/
+
+# Temporary files
+tmp/
+temp/
+scratch/
+.cache/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+__MACOSX/
+
+# IDE and editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# TypeScript cache
+*.tsbuildinfo

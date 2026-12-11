@@ -1,0 +1,336 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R 4 0 R 5 0 R 6 0 R] /Count 4 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Contents 7 0 R /Resources << /ProcSet [/PDF /Text] /Font << /F1 11 0 R /F2 12 0 R >> >> >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Contents 8 0 R /Resources << /ProcSet [/PDF /Text] /Font << /F1 11 0 R /F2 12 0 R >> >> >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Contents 9 0 R /Resources << /ProcSet [/PDF /Text] /Font << /F1 11 0 R /F2 12 0 R >> >> >>
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Contents 10 0 R /Resources << /ProcSet [/PDF /Text] /Font << /F1 11 0 R /F2 12 0 R >> >> >>
+endobj
+7 0 obj
+<< /Length 4871 >>
+stream
+q
+1 1 1 rg
+0 0 595.28 841.89 re f
+0.08 0.58 0.4 rg
+36 804 523 4 re f
+BT /F1 15 Tf 0.06 0.09 0.16 rg 36 786 Td (STASHBOOK ENTERPRISE) Tj ET
+BT /F1 8 Tf 0.14 0.38 0.92 rg 36 774 Td (COMMERCIAL OPERATIONAL & ARCHITECTURAL MANUAL) Tj ET
+BT /F1 9 Tf 0.4 0.46 0.54 rg 490 786 Td (PAGE 1 OF 4) Tj ET
+0.88 0.91 0.94 RG 1 w 36 762 m 559 762 l S
+0.95 0.97 0.99 rg
+36 720 523 32 re f
+0.14 0.38 0.92 rg
+36 720 4 32 re f
+BT /F1 12 Tf 0.06 0.09 0.16 rg 48 738 Td (1. MULTI-TENANT ARCHITECTURE & SECURITY AUTHORIZATION) Tj ET
+BT /F2 8.5 Tf 0.39 0.45 0.55 rg 48 726 Td (Shop Data Isolation, Administrator Approval Governance & Password Reset Protocols) Tj ET
+0.98 0.99 1 rg
+36 570 523 130 re f
+0.88 0.91 0.94 RG
+36 570 523 130 re S
+0.93 0.95 0.98 rg
+36 678 523 22 re f
+BT /F1 9.5 Tf 0.09 0.16 0.28 rg 46 685 Td (  A. Shop-Level Isolation & Database Governance) Tj ET
+BT /F1 9 Tf 0.06 0.09 0.16 rg 48 662 Td (1. Dedicated Business Tenant Scoping:) Tj ET
+BT /F2 8.5 Tf 0.06 0.09 0.16 rg 48 651 Td (Every business entity, shop, branch, or franchise operates in complete logical isolation.) Tj ET
+BT /F2 8.5 Tf 0.06 0.09 0.16 rg 48 640 Td (All SQL queries across invoices, products, clients, expenses, and payments strictly filter by business_id.) Tj ET
+BT /F1 9 Tf 0.06 0.09 0.16 rg 48 627 Td (2. Row-Level Security \(RLS\) & PostgreSQL Persistence:) Tj ET
+BT /F2 8.5 Tf 0.06 0.09 0.16 rg 48 616 Td (Database policies guarantee that authenticated users only query their associated company schemas.) Tj ET
+BT /F2 8.5 Tf 0.06 0.09 0.16 rg 48 605 Td (No cross-shop leakage, ghost records, or dummy hardcoded data are permitted.) Tj ET
+BT /F1 9 Tf 0.06 0.09 0.16 rg 48 592 Td (3. Multi-Device State Synchronization:) Tj ET
+BT /F2 8.5 Tf 0.06 0.09 0.16 rg 48 581 Td (Active state is synchronized seamlessly between Web, Android APK, and REST API microservices.) Tj ET
+0.98 0.99 1 rg
+36 410 523 140 re f
+0.88 0.91 0.94 RG
+36 410 523 140 re S
+0.93 0.95 0.98 rg
+36 528 523 22 re f
+BT /F1 9.5 Tf 0.09 0.16 0.28 rg 46 535 Td (  B. Administrator Security & Password Reset Approval Protocol) Tj ET
+BT /F1 9 Tf 0.06 0.09 0.16 rg 48 512 Td (1. Security Gating via Primary Administrator:) Tj ET
+BT /F2 8.5 Tf 0.06 0.09 0.16 rg 48 501 Td (Registration and credential recovery are protected by central administrator authorization.) Tj ET
+BT /F2 8.5 Tf 0.06 0.09 0.16 rg 48 490 Td (All password reset submissions generate an administrative dispatch to royalsparesdb2026@gmail.com.) Tj ET
+BT /F1 9 Tf 0.06 0.09 0.16 rg 48 477 Td (2. Cryptographic Token Generation & Expiry:) Tj ET
+BT /F2 8.5 Tf 0.06 0.09 0.16 rg 48 466 Td (Dual 256-bit cryptographic single-use tokens are generated for 'Accept' and 'Decline' actions.) Tj ET
+BT /F2 8.5 Tf 0.06 0.09 0.16 rg 48 455 Td (Each token is cryptographically hashed \(SHA-256\) and set to expire after exactly 48 hours.) Tj ET
+BT /F1 9 Tf 0.06 0.09 0.16 rg 48 442 Td (3. Exact IST Timestamps & Audit Log:) Tj ET
+BT /F2 8.5 Tf 0.06 0.09 0.16 rg 48 431 Td (Email request headers strictly utilize Asia/Kolkata \(IST\) timestamps \(e.g., 17/10/2026, 01:40:28 PM IST\).) Tj ET
+BT /F2 8.5 Tf 0.06 0.09 0.16 rg 48 420 Td (Zero tolerance for unapproved password resets or unauthenticated backdoor logins.) Tj ET
+0.98 0.99 1 rg
+36 245 523 145 re f
+0.88 0.91 0.94 RG
+36 245 523 145 re S
+0.93 0.95 0.98 rg
+36 368 523 22 re f
+BT /F1 9.5 Tf 0.09 0.16 0.28 rg 46 375 Td (  C. Administrative Decision State Machine) Tj ET
+0.95 0.99 0.96 rg
+48 330 240 60 re f
+0.1 0.65 0.4 RG
+48 330 240 60 re S
+BT /F1 8.5 Tf 0.05 0.45 0.25 rg 58 350 Td (ACTION: ACCEPT RESET REQUEST) Tj ET
+BT /F2 7.5 Tf 0.06 0.09 0.16 rg 58 340 Td (* Token validated in password_reset_requests) Tj ET
+BT /F2 7.5 Tf 0.06 0.09 0.16 rg 58 332 Td (* User status marked 'approved') Tj ET
+BT /F2 7.5 Tf 0.06 0.09 0.16 rg 58 324 Td (* Secure credential update allowed) Tj ET
+0.99 0.95 0.95 rg
+300 330 245 60 re f
+0.85 0.2 0.2 RG
+300 330 245 60 re S
+BT /F1 8.5 Tf 0.7 0.15 0.15 rg 310 350 Td (ACTION: DECLINE / REJECT REQUEST) Tj ET
+BT /F2 7.5 Tf 0.06 0.09 0.16 rg 310 340 Td (* Request status updated to 'rejected') Tj ET
+BT /F2 7.5 Tf 0.06 0.09 0.16 rg 310 332 Td (* Token immediately rendered invalid) Tj ET
+BT /F2 7.5 Tf 0.06 0.09 0.16 rg 310 324 Td (* User notified of administrative denial) Tj ET
+BT /F1 9 Tf 0.06 0.09 0.16 rg 48 308 Td (4. Real-time Email Delivery Verification:) Tj ET
+BT /F2 8.5 Tf 0.06 0.09 0.16 rg 48 297 Td (Transactional emails are dispatched via enterprise SMTP \(port 465/587\) or Resend API fallback.) Tj ET
+BT /F2 8.5 Tf 0.06 0.09 0.16 rg 48 286 Td (All message deliveries are verified and registered into communication_logs in PostgreSQL.) Tj ET
+0.88 0.91 0.94 RG 0.8 w 36 36 m 559 36 l S
+BT /F2 7.5 Tf 0.47 0.53 0.6 rg 36 24 Td (StashBook ERP & Accounting System * Production Operational Guide * Confidential & Verified) Tj ET
+BT /F1 7.5 Tf 0.2 0.26 0.34 rg 510 24 Td (Page 1 / 4) Tj ET
+Q
+endstream
+endobj
+8 0 obj
+<< /Length 4471 >>
+stream
+q
+1 1 1 rg
+0 0 595.28 841.89 re f
+0.08 0.58 0.4 rg
+36 804 523 4 re f
+BT /F1 15 Tf 0.06 0.09 0.16 rg 36 786 Td (STASHBOOK ENTERPRISE) Tj ET
+BT /F1 8 Tf 0.14 0.38 0.92 rg 36 774 Td (COMMERCIAL OPERATIONAL & ARCHITECTURAL MANUAL) Tj ET
+BT /F1 9 Tf 0.4 0.46 0.54 rg 490 786 Td (PAGE 2 OF 4) Tj ET
+0.88 0.91 0.94 RG 1 w 36 762 m 559 762 l S
+0.95 0.97 0.99 rg
+36 720 523 32 re f
+0.14 0.38 0.92 rg
+36 720 4 32 re f
+BT /F1 12 Tf 0.06 0.09 0.16 rg 48 738 Td (2. INVENTORY & STOCK MANAGEMENT LIFECYCLE) Tj ET
+BT /F2 8.5 Tf 0.39 0.45 0.55 rg 48 726 Td (Master Catalog, Unit Conversions, Stock Location Integrity & Low Stock Thresholds) Tj ET
+0.98 0.99 1 rg
+36 560 523 140 re f
+0.88 0.91 0.94 RG
+36 560 523 140 re S
+0.93 0.95 0.98 rg
+36 678 523 22 re f
+BT /F1 9.5 Tf 0.09 0.16 0.28 rg 46 685 Td (  A. Inventory Item Master & Real Stock Accounting) Tj ET
+BT /F1 9 Tf 0.06 0.09 0.16 rg 48 662 Td (1. Genuine Catalog Integrity:) Tj ET
+BT /F2 8.5 Tf 0.06 0.09 0.16 rg 48 651 Td (Only authentic products recorded by the business owner exist in the database.) Tj ET
+BT /F2 8.5 Tf 0.06 0.09 0.16 rg 48 640 Td (All dummy inventory samples \('Engine Oil 1L', 'Brake Pad', etc.\) have been completely removed.) Tj ET
+BT /F1 9 Tf 0.06 0.09 0.16 rg 48 627 Td (2. Unit Conversions & Packaging Rules:) Tj ET
+BT /F2 8.5 Tf 0.06 0.09 0.16 rg 48 616 Td (Supports Multi-tier units: Roll, Meter, Box, Packet, Piece, Kg, Liter with automatic conversion.) Tj ET
+BT /F2 8.5 Tf 0.06 0.09 0.16 rg 48 605 Td (Line-item purchases and sales decrement actual inventory quantities based on defined base units.) Tj ET
+BT /F1 9 Tf 0.06 0.09 0.16 rg 48 592 Td (3. Automated COGS \(Cost of Goods Sold\) Tracking:) Tj ET
+BT /F2 8.5 Tf 0.06 0.09 0.16 rg 48 581 Td (Purchase cost is mapped to line items to allow accurate gross and net margin computations.) Tj ET
+BT /F2 8.5 Tf 0.06 0.09 0.16 rg 48 570 Td (Every sold item links to its catalog purchase price or recent vendor bill entry.) Tj ET
+0.98 0.99 1 rg
+36 400 523 140 re f
+0.88 0.91 0.94 RG
+36 400 523 140 re S
+0.93 0.95 0.98 rg
+36 518 523 22 re f
+BT /F1 9.5 Tf 0.09 0.16 0.28 rg 46 525 Td (  B. Stock Location Verification & Dynamic Location Binding) Tj ET
+BT /F1 9 Tf 0.06 0.09 0.16 rg 48 502 Td (1. Clean Location Directory:) Tj ET
+BT /F2 8.5 Tf 0.06 0.09 0.16 rg 48 491 Td (When adding or moving stock, only genuine locations defined in 'All Locations' appear in dropdowns.) Tj ET
+BT /F2 8.5 Tf 0.06 0.09 0.16 rg 48 480 Td (All dummy locations \(e.g. WH-A-01, Shelf-B4, Bin-09\) and instructional guide cards are purged.) Tj ET
+BT /F1 9 Tf 0.06 0.09 0.16 rg 48 467 Td (2. Dynamic Location Capacity & Shelf Allocation:) Tj ET
+BT /F2 8.5 Tf 0.06 0.09 0.16 rg 48 456 Td (Items are tied directly to active warehouse zones, aisles, and retail shelves.) Tj ET
+BT /F2 8.5 Tf 0.06 0.09 0.16 rg 48 445 Td (Prevents assignment to non-existent warehouse locations and avoids stock fragmentation.) Tj ET
+BT /F1 9 Tf 0.06 0.09 0.16 rg 48 432 Td (3. Transfer & Audit Logging:) Tj ET
+BT /F2 8.5 Tf 0.06 0.09 0.16 rg 48 421 Td (Inter-branch and inter-location stock movements require explicit destination selection.) Tj ET
+0.98 0.99 1 rg
+36 240 523 140 re f
+0.88 0.91 0.94 RG
+36 240 523 140 re S
+0.93 0.95 0.98 rg
+36 358 523 22 re f
+BT /F1 9.5 Tf 0.09 0.16 0.28 rg 46 365 Td (  C. Reorder Thresholds & Real-Time Low Stock Intelligence) Tj ET
+BT /F1 9 Tf 0.06 0.09 0.16 rg 48 342 Td (1. Reorder Level Safeguards:) Tj ET
+BT /F2 8.5 Tf 0.06 0.09 0.16 rg 48 331 Td (Each SKU maintains a minimum stock threshold \(minStock\).) Tj ET
+BT /F2 8.5 Tf 0.06 0.09 0.16 rg 48 320 Td (When on-hand quantity falls below this threshold, automated alerts are raised.) Tj ET
+BT /F1 9 Tf 0.06 0.09 0.16 rg 48 307 Td (2. Stock Status Donut Visualization:) Tj ET
+BT /F2 8.5 Tf 0.06 0.09 0.16 rg 48 296 Td (Dashboard dynamically groups catalog items into: In Stock, Low Stock, and Out of Stock.) Tj ET
+BT /F2 8.5 Tf 0.06 0.09 0.16 rg 48 285 Td (Computed live from current stock counts without artificial mock estimates.) Tj ET
+BT /F1 9 Tf 0.06 0.09 0.16 rg 48 272 Td (3. Fast Vendor Purchase Order Conversion:) Tj ET
+BT /F2 8.5 Tf 0.06 0.09 0.16 rg 48 261 Td (Low stock alerts offer 1-click generation of vendor purchase orders and vendor bills.) Tj ET
+0.88 0.91 0.94 RG 0.8 w 36 36 m 559 36 l S
+BT /F2 7.5 Tf 0.47 0.53 0.6 rg 36 24 Td (StashBook ERP & Accounting System * Production Operational Guide * Confidential & Verified) Tj ET
+BT /F1 7.5 Tf 0.2 0.26 0.34 rg 510 24 Td (Page 2 / 4) Tj ET
+Q
+endstream
+endobj
+9 0 obj
+<< /Length 4688 >>
+stream
+q
+1 1 1 rg
+0 0 595.28 841.89 re f
+0.08 0.58 0.4 rg
+36 804 523 4 re f
+BT /F1 15 Tf 0.06 0.09 0.16 rg 36 786 Td (STASHBOOK ENTERPRISE) Tj ET
+BT /F1 8 Tf 0.14 0.38 0.92 rg 36 774 Td (COMMERCIAL OPERATIONAL & ARCHITECTURAL MANUAL) Tj ET
+BT /F1 9 Tf 0.4 0.46 0.54 rg 490 786 Td (PAGE 3 OF 4) Tj ET
+0.88 0.91 0.94 RG 1 w 36 762 m 559 762 l S
+0.95 0.97 0.99 rg
+36 720 523 32 re f
+0.14 0.38 0.92 rg
+36 720 4 32 re f
+BT /F1 12 Tf 0.06 0.09 0.16 rg 48 738 Td (3. BILLING ENGINE & HIGH-FIDELITY DISPATCH) Tj ET
+BT /F2 8.5 Tf 0.39 0.45 0.55 rg 48 726 Td (Tax Invoicing, Payment Modes & Statuses, WhatsApp PDF Generation & Zero-Link Sharing) Tj ET
+0.98 0.99 1 rg
+36 560 523 140 re f
+0.88 0.91 0.94 RG
+36 560 523 140 re S
+0.93 0.95 0.98 rg
+36 678 523 22 re f
+BT /F1 9.5 Tf 0.09 0.16 0.28 rg 46 685 Td (  A. GST-Compliant Tax Invoicing Engine) Tj ET
+BT /F1 9 Tf 0.06 0.09 0.16 rg 48 662 Td (1. Standard A4 Formatting & Exact Alignment:) Tj ET
+BT /F2 8.5 Tf 0.06 0.09 0.16 rg 48 651 Td (Invoices are styled in Royal Blue & Ice Blue corporate layout, strictly constrained to 794px width.) Tj ET
+BT /F2 8.5 Tf 0.06 0.09 0.16 rg 48 640 Td (Client-side generator uses \(0,0\) viewport positioning to eliminate canvas offset clipping.) Tj ET
+BT /F1 9 Tf 0.06 0.09 0.16 rg 48 627 Td (2. Prominent Payment Mode & Payment Status:) Tj ET
+BT /F2 8.5 Tf 0.06 0.09 0.16 rg 48 616 Td (Every invoice explicitly prints Payment Mode \(Cash, UPI, Bank Transfer, Card\) in the metadata.) Tj ET
+BT /F2 8.5 Tf 0.06 0.09 0.16 rg 48 605 Td (Payment Status \(PAID, PARTIAL, PENDING, OVERDUE\) is highlighted with dedicated visual badges.) Tj ET
+BT /F1 9 Tf 0.06 0.09 0.16 rg 48 592 Td (3. Standard Indian Date Formatting \(DD/MM/YYYY\):) Tj ET
+BT /F2 8.5 Tf 0.06 0.09 0.16 rg 48 581 Td (Dates across all bills, estimates, vouchers, and statements are formatted as DD/MM/YYYY.) Tj ET
+BT /F2 8.5 Tf 0.06 0.09 0.16 rg 48 570 Td (Eliminates confusion between US MM/DD and Indian standard date formats.) Tj ET
+0.98 0.99 1 rg
+36 400 523 140 re f
+0.88 0.91 0.94 RG
+36 400 523 140 re S
+0.93 0.95 0.98 rg
+36 518 523 22 re f
+BT /F1 9.5 Tf 0.09 0.16 0.28 rg 46 525 Td (  B. WhatsApp PDF Sharing Protocol \(No Payment Links, No Text Flooding\)) Tj ET
+BT /F1 9 Tf 0.06 0.09 0.16 rg 48 502 Td (1. Pure PDF Document Sharing:) Tj ET
+BT /F2 8.5 Tf 0.06 0.09 0.16 rg 48 491 Td (When sharing invoices via WhatsApp, the platform prepares the official PDF file directly.) Tj ET
+BT /F2 8.5 Tf 0.06 0.09 0.16 rg 48 480 Td (Long walls of text, bank wire details, and unrequested instructions are excluded from the message.) Tj ET
+BT /F1 9 Tf 0.06 0.09 0.16 rg 48 467 Td (2. Strict Omission of Online Payment Links:) Tj ET
+BT /F2 8.5 Tf 0.06 0.09 0.16 rg 48 456 Td (No mock or online payment links \(pay.stashbook.io, Razorpay, Cashfree\) are appended.) Tj ET
+BT /F2 8.5 Tf 0.06 0.09 0.16 rg 48 445 Td (Complies with user requirement for direct document-first invoice delivery.) Tj ET
+BT /F1 9 Tf 0.06 0.09 0.16 rg 48 432 Td (3. Clean WhatsApp Dispatch Summary:) Tj ET
+BT /F2 8.5 Tf 0.06 0.09 0.16 rg 48 421 Td (Message includes only Invoice Number, Business Name, Customer, Total Amount, Mode, and Status.) Tj ET
+BT /F2 8.5 Tf 0.06 0.09 0.16 rg 48 410 Td (Web Share API directly attaches the PDF file; fallback downloads the PDF for instant attachment.) Tj ET
+0.98 0.99 1 rg
+36 240 523 140 re f
+0.88 0.91 0.94 RG
+36 240 523 140 re S
+0.93 0.95 0.98 rg
+36 358 523 22 re f
+BT /F1 9.5 Tf 0.09 0.16 0.28 rg 46 365 Td (  C. Multi-Channel Communication Audit Trail) Tj ET
+BT /F1 9 Tf 0.06 0.09 0.16 rg 48 342 Td (1. Automatic Delivery Logging:) Tj ET
+BT /F2 8.5 Tf 0.06 0.09 0.16 rg 48 331 Td (Every share via WhatsApp or Email records an immutable audit entry in communication_logs.) Tj ET
+BT /F2 8.5 Tf 0.06 0.09 0.16 rg 48 320 Td (Logs timestamp, recipient number/email, document reference, and dispatch outcome.) Tj ET
+BT /F1 9 Tf 0.06 0.09 0.16 rg 48 307 Td (2. Dual Email Support \(SMTP & Resend\):) Tj ET
+BT /F2 8.5 Tf 0.06 0.09 0.16 rg 48 296 Td (Supports corporate Gmail/GSuite SMTP as well as modern Resend transactional API.) Tj ET
+BT /F2 8.5 Tf 0.06 0.09 0.16 rg 48 285 Td (Invoices sent by email automatically attach the high-resolution vector PDF document.) Tj ET
+BT /F1 9 Tf 0.06 0.09 0.16 rg 48 272 Td (3. Quotation-to-Invoice Conversion:) Tj ET
+BT /F2 8.5 Tf 0.06 0.09 0.16 rg 48 261 Td (Accepted quotations convert to tax invoices in 1 click, retaining client details and line-item prices.) Tj ET
+0.88 0.91 0.94 RG 0.8 w 36 36 m 559 36 l S
+BT /F2 7.5 Tf 0.47 0.53 0.6 rg 36 24 Td (StashBook ERP & Accounting System * Production Operational Guide * Confidential & Verified) Tj ET
+BT /F1 7.5 Tf 0.2 0.26 0.34 rg 510 24 Td (Page 3 / 4) Tj ET
+Q
+endstream
+endobj
+10 0 obj
+<< /Length 4486 >>
+stream
+q
+1 1 1 rg
+0 0 595.28 841.89 re f
+0.08 0.58 0.4 rg
+36 804 523 4 re f
+BT /F1 15 Tf 0.06 0.09 0.16 rg 36 786 Td (STASHBOOK ENTERPRISE) Tj ET
+BT /F1 8 Tf 0.14 0.38 0.92 rg 36 774 Td (COMMERCIAL OPERATIONAL & ARCHITECTURAL MANUAL) Tj ET
+BT /F1 9 Tf 0.4 0.46 0.54 rg 490 786 Td (PAGE 4 OF 4) Tj ET
+0.88 0.91 0.94 RG 1 w 36 762 m 559 762 l S
+0.95 0.97 0.99 rg
+36 720 523 32 re f
+0.14 0.38 0.92 rg
+36 720 4 32 re f
+BT /F1 12 Tf 0.06 0.09 0.16 rg 48 738 Td (4. FINANCIAL INTELLIGENCE & OPERATIONAL CHECKLIST) Tj ET
+BT /F2 8.5 Tf 0.39 0.45 0.55 rg 48 726 Td (Dashboard Metrics, Real-Time Profit Calculation, Ledger Settlement & Verification) Tj ET
+0.98 0.99 1 rg
+36 555 523 145 re f
+0.88 0.91 0.94 RG
+36 555 523 145 re S
+0.93 0.95 0.98 rg
+36 678 523 22 re f
+BT /F1 9.5 Tf 0.09 0.16 0.28 rg 46 685 Td (  A. 4 Core Financial KPI Metrics \(Today & Monthly\)) Tj ET
+BT /F1 9 Tf 0.06 0.09 0.16 rg 48 662 Td (1. Today's Sales:) Tj ET
+BT /F2 8.5 Tf 0.06 0.09 0.16 rg 48 651 Td (Gross revenue of all non-draft invoices generated on the current local calendar day.) Tj ET
+BT /F2 8.5 Tf 0.06 0.09 0.16 rg 48 640 Td (Includes real-time percentage trend comparison against yesterday's gross sales.) Tj ET
+BT /F1 9 Tf 0.06 0.09 0.16 rg 48 627 Td (2. Today's Profit \(True Net Profit\):) Tj ET
+BT /F2 8.5 Tf 0.06 0.09 0.16 rg 48 616 Td (Calculated as: Today's Net Sales - Item COGS \(Purchase Cost\) - Today's Operating Expenses.) Tj ET
+BT /F2 8.5 Tf 0.06 0.09 0.16 rg 48 605 Td (Provides immediate visibility into day-to-day business profitability.) Tj ET
+BT /F1 9 Tf 0.06 0.09 0.16 rg 48 592 Td (3. Monthly Sales:) Tj ET
+BT /F2 8.5 Tf 0.06 0.09 0.16 rg 48 581 Td (Total gross invoiced revenue for the ongoing calendar month \(YYYY-MM\).) Tj ET
+BT /F2 8.5 Tf 0.06 0.09 0.16 rg 48 570 Td (Includes total count of active commercial transactions completed this month.) Tj ET
+0.98 0.99 1 rg
+36 390 523 145 re f
+0.88 0.91 0.94 RG
+36 390 523 145 re S
+0.93 0.95 0.98 rg
+36 513 523 22 re f
+BT /F1 9.5 Tf 0.09 0.16 0.28 rg 46 520 Td (  B. Monthly Profit & Double-Entry Ledger Principles) Tj ET
+BT /F1 9 Tf 0.06 0.09 0.16 rg 48 497 Td (1. Monthly Profit \(Net Commercial Gain\):) Tj ET
+BT /F2 8.5 Tf 0.06 0.09 0.16 rg 48 486 Td (Calculated as: Month Net Sales - Cumulative Line-Item COGS - Month Total Expenses.) Tj ET
+BT /F2 8.5 Tf 0.06 0.09 0.16 rg 48 475 Td (Displays actual net profit margin percentage \(%\) directly on the dashboard card.) Tj ET
+BT /F1 9 Tf 0.06 0.09 0.16 rg 48 462 Td (2. Payment Recording & Settlement:) Tj ET
+BT /F2 8.5 Tf 0.06 0.09 0.16 rg 48 451 Td (Customer payments automatically decrement outstanding balances and update invoice statuses.) Tj ET
+BT /F2 8.5 Tf 0.06 0.09 0.16 rg 48 440 Td (Supports partial settlements, split payments, and unified ledger statement generation.) Tj ET
+BT /F1 9 Tf 0.06 0.09 0.16 rg 48 427 Td (3. Clean Glassmorphism Dashboard Layout:) Tj ET
+BT /F2 8.5 Tf 0.06 0.09 0.16 rg 48 416 Td (Neat 4-card KPI grid replaces previous clutter, focusing on the core financial health of the shop.) Tj ET
+0.98 0.99 1 rg
+36 235 523 135 re f
+0.88 0.91 0.94 RG
+36 235 523 135 re S
+0.93 0.95 0.98 rg
+36 348 523 22 re f
+BT /F1 9.5 Tf 0.09 0.16 0.28 rg 46 355 Td (  C. System Operational Verification Checklist) Tj ET
+BT /F1 8 Tf 0.05 0.45 0.25 rg 48 332 Td ([x] Multi-Tenant Data Isolation: Strictly scoped by business_id; zero cross-tenant visibility.) Tj ET
+BT /F1 8 Tf 0.05 0.45 0.25 rg 48 320 Td ([x] Administrator Approval System: Central security authorization for user registration & password resets.) Tj ET
+BT /F1 8 Tf 0.05 0.45 0.25 rg 48 308 Td ([x] Accurate Timestamps: IST \(Asia/Kolkata\) locale used in all administrative and audit emails.) Tj ET
+BT /F1 8 Tf 0.05 0.45 0.25 rg 48 296 Td ([x] Stock Locations: Only genuine database locations displayed; dummy guides removed.) Tj ET
+BT /F1 8 Tf 0.05 0.45 0.25 rg 48 284 Td ([x] Invoice WhatsApp Share: Aligned PDF layout, zero payment links, payment mode and status included.) Tj ET
+BT /F1 8 Tf 0.05 0.45 0.25 rg 48 272 Td ([x] Clean Dashboard KPIs: Today Sales, Today Profit, Monthly Sales, Monthly Profit properly bound.) Tj ET
+BT /F1 8 Tf 0.05 0.45 0.25 rg 48 260 Td ([x] Date Uniformity: Standard DD/MM/YYYY formatting rendered across all bills and documents.) Tj ET
+0.88 0.91 0.94 RG 0.8 w 36 36 m 559 36 l S
+BT /F2 7.5 Tf 0.47 0.53 0.6 rg 36 24 Td (StashBook ERP & Accounting System * Production Operational Guide * Confidential & Verified) Tj ET
+BT /F1 7.5 Tf 0.2 0.26 0.34 rg 510 24 Td (Page 4 / 4) Tj ET
+Q
+endstream
+endobj
+11 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+12 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+xref
+0 13
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000133 00000 n 
+0000000299 00000 n 
+0000000465 00000 n 
+0000000631 00000 n 
+0000000798 00000 n 
+0000005723 00000 n 
+0000010248 00000 n 
+0000014990 00000 n 
+0000019531 00000 n 
+0000019634 00000 n 
+trailer
+<< /Size 13 /Root 1 0 R >>
+startxref
+19732
+%%EOF

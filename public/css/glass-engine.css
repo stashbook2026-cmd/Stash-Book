@@ -1,0 +1,117 @@
+/* StashBook Clean Glass Optics Engine - Steady, Crisp & Ultra-Responsive */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Inter", Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background-color: var(--sb-canvas-subtle);
+  color: var(--sb-text-main);
+  min-height: 100vh;
+  display: flex;
+  overflow-x: hidden;
+  background-image:
+    radial-gradient(circle at 10% 10%, rgba(52, 211, 153, 0.12) 0%, transparent 40%),
+    radial-gradient(circle at 90% 80%, rgba(37, 99, 235, 0.10) 0%, transparent 45%),
+    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.85) 0%, transparent 100%);
+  background-attachment: fixed;
+}
+
+/* Custom Sleek Scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(241, 245, 249, 0.6);
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.5);
+  border-radius: 8px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.8);
+}
+
+/* Liquid Glass Surface Core (Steady & No Shaking) */
+.glass-pane {
+  background: var(--sb-canvas-glass-card);
+  backdrop-filter: blur(var(--sb-glass-blur)) saturate(var(--sb-glass-saturate));
+  -webkit-backdrop-filter: blur(var(--sb-glass-blur)) saturate(var(--sb-glass-saturate));
+  border: 1px solid var(--sb-border-glass);
+  border-radius: var(--sb-radius-lg);
+  box-shadow: var(--sb-shadow-liquid);
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s ease,
+              box-shadow 0.2s ease,
+              border-color 0.2s ease,
+              background 0.2s ease;
+}
+
+/* Specular Multi-tone Perimeter Gradient Border */
+.glass-pane::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(52, 211, 153, 0.25) 50%, rgba(37, 99, 235, 0.2) 100%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.glass-pane:hover {
+  box-shadow: var(--sb-shadow-liquid-hover);
+  border-color: rgba(255, 255, 255, 0.95);
+  background: var(--sb-canvas-glass-card-hover);
+}
+
+/* Solid Glass Card variant for dense tables / editors */
+.glass-pane-solid {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(20px) saturate(190%);
+  -webkit-backdrop-filter: blur(20px) saturate(190%);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+}
+
+/* Glass inputs & Selects */
+.glass-input, .glass-select, .glass-textarea {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: var(--sb-radius-sm);
+  border: 1px solid rgba(203, 213, 225, 0.8);
+  background: var(--sb-canvas-glass-input);
+  backdrop-filter: blur(8px);
+  font-size: 13.5px;
+  color: var(--sb-text-main);
+  outline: none;
+  transition: var(--sb-transition-smooth);
+}
+
+.glass-input:focus, .glass-select:focus, .glass-textarea:focus {
+  background: var(--sb-canvas-pure);
+  border-color: var(--sb-blue-primary);
+  box-shadow: 0 0 0 3px var(--sb-blue-focus);
+}
+
+.glass-input::placeholder, .glass-textarea::placeholder {
+  color: var(--sb-text-subtle);
+}
+
+/* Optical Fallback for legacy browsers */
+@supports not (backdrop-filter: blur(10px)) {
+  .glass-pane {
+    background: rgba(255, 255, 255, 0.97);
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "name": "stashbook-mobile",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "start": "expo start",
+    "android": "expo start --android",
+    "ios": "expo start --ios",
+    "web": "expo start --web",
+    "build:apk": "npx --yes eas-cli build -p android --profile preview",
+    "build:aab": "npx --yes eas-cli build -p android --profile production",
+    "mobile:build:apk": "npm run build:apk",
+    "mobile:build:aab": "npm run build:aab"
+  },
+  "dependencies": {
+    "expo": "^57.0.23",
+    "expo-constants": "~57.0.18",
+    "expo-status-bar": "~57.0.1",
+    "react": "19.2.3",
+    "react-native": "0.86.3",
+    "react-native-safe-area-context": "~5.7.0",
+    "react-native-webview": "13.16.1"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.25.2",
+    "@expo/ngrok": "^4.1.3"
+  },
+  "private": true
+}

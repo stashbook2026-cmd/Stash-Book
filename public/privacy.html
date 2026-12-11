@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Privacy Policy | StashBook - Enterprise Billing & Accounting</title>
+  <meta name="description" content="Official Privacy Policy for StashBook web and Android mobile applications. Explains how data is collected, protected, and processed in accordance with Google Play Developer Policies and data protection standards.">
+
+  <!-- Google Fonts: Inter / Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+  <style>
+    :root {
+      --bg: #F8FAFC;
+      --card-bg: #FFFFFF;
+      --card-border: #E2E8F0;
+      --primary: #059669;
+      --primary-hover: #047857;
+      --primary-light: #ECFDF5;
+      --primary-border: #A7F3D0;
+      --blue: #2563EB;
+      --blue-light: #EFF6FF;
+      --blue-border: #BFDBFE;
+      --text: #0F172A;
+      --text-body: #334155;
+      --text-muted: #64748B;
+      --text-subtle: #94A3B8;
+      --border-subtle: #E2E8F0;
+      --code-bg: #F1F5F9;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background: #F8FAFC;
+      background: radial-gradient(circle at 50% 0%, #EEF2FF 0%, #F8FAFC 35%, #FFFFFF 100%);
+      color: var(--text-body);
+      min-height: 100vh;
+      line-height: 1.7;
+      font-size: 15px;
+      padding-bottom: 60px;
+    }
+
+    /* Top Navigation Bar */
+    .top-nav {
+      width: 100%;
+      border-bottom: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+    }
+
+    .nav-container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 800;
+      font-size: 19px;
+      letter-spacing: -0.3px;
+    }
+
+    .nav-brand svg {
+      width: 30px;
+      height: 30px;
+    }
+
+    .nav-back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 18px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #334155;
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: 999px;
+      text-decoration: none;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+      transition: all 0.2s ease;
+    }
+
+    .nav-back-btn:hover {
+      background: #F1F5F9;
+      color: #0F172A;
+      border-color: #94A3B8;
+      transform: translateY(-1px);
+    }
+
+    /* Main Container */
+    .main-container {
+      max-width: 960px;
+      margin: 36px auto 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header Banner */
+    .hero-banner {
+      text-align: center;
+      margin-bottom: 36px;
+      padding: 36px 24px;
+      background: linear-gradient(180deg, #F0FDF4 0%, #EFF6FF 100%);
+      border: 1px solid #E2E8F0;
+      border-radius: 20px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.02);
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: #DCFCE7;
+      color: #15803D;
+      border: 1px solid #BBF7D0;
+      margin-bottom: 14px;
+    }
+
+    .hero-title {
+      font-size: 34px;
+      font-weight: 900;
+      letter-spacing: -0.8px;
+      color: #0F172A;
+      margin-bottom: 10px;
+      line-height: 1.25;
+    }
+
+    .hero-meta {
+      font-size: 14px;
+      color: #475569;
+      line-height: 1.6;
+    }
+
+    .hero-meta strong {
+      color: #0F172A;
+    }
+
+    /* Policy Card */
+    .policy-card {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 20px;
+      padding: 42px 40px;
+      box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.04), 0 1px 3px rgba(0, 0, 0, 0.02);
+    }
+
+    @media (max-width: 640px) {
+      .policy-card {
+        padding: 24px 18px;
+        border-radius: 16px;
+      }
+      .hero-title {
+        font-size: 26px;
+      }
+      .hero-banner {
+        padding: 26px 16px;
+      }
+    }
+
+    /* Policy Content Typography */
+    .policy-section {
+      margin-bottom: 36px;
+    }
+
+    .policy-section:last-child {
+      margin-bottom: 0;
+    }
+
+    .section-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: #0F172A;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      letter-spacing: -0.3px;
+      border-bottom: 1px solid #F1F5F9;
+      padding-bottom: 10px;
+    }
+
+    .section-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      font-weight: 700;
+      background: #EFF6FF;
+      color: #2563EB;
+      padding: 3px 9px;
+      border-radius: 6px;
+      border: 1px solid #BFDBFE;
+    }
+
+    p {
+      color: #334155;
+      margin-bottom: 14px;
+      line-height: 1.75;
+      font-size: 15px;
+    }
+
+    p strong, li strong {
+      color: #0F172A;
+      font-weight: 700;
+    }
+
+    ul, ol {
+      margin-left: 24px;
+      margin-bottom: 16px;
+      color: #334155;
+    }
+
+    li {
+      margin-bottom: 8px;
+      line-height: 1.7;
+    }
+
+    code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13.5px;
+      background: #F1F5F9;
+      color: #0F172A;
+      padding: 2px 6px;
+      border-radius: 6px;
+      border: 1px solid #E2E8F0;
+    }
+
+    .highlight-box {
+      background: #F0FDF4;
+      border: 1px solid #BBF7D0;
+      border-radius: 14px;
+      padding: 18px 22px;
+      margin: 18px 0;
+      font-size: 14.5px;
+      color: #166534;
+      line-height: 1.65;
+    }
+
+    .highlight-box strong {
+      color: #14532D;
+    }
+
+    .contact-box {
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      border-radius: 14px;
+      padding: 20px 24px;
+      margin: 18px 0;
+      font-size: 14.5px;
+      color: #1E3A8A;
+      line-height: 1.8;
+    }
+
+    .contact-box strong {
+      color: #172554;
+    }
+
+    .contact-box a {
+      color: #2563EB;
+      text-decoration: underline;
+      font-weight: 700;
+    }
+
+    .table-box {
+      width: 100%;
+      overflow-x: auto;
+      margin: 20px 0;
+      border: 1px solid #E2E8F0;
+      border-radius: 12px;
+      background: #FFFFFF;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      text-align: left;
+    }
+
+    th, td {
+      padding: 13px 18px;
+      border-bottom: 1px solid #E2E8F0;
+    }
+
+    th {
+      background: #F8FAFC;
+      color: #0F172A;
+      font-weight: 700;
+      letter-spacing: -0.1px;
+    }
+
+    td {
+      color: #334155;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 40px;
+      color: #64748B;
+      font-size: 13px;
+    }
+
+    .footer a {
+      color: #2563EB;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation Header -->
+  <nav class="top-nav">
+    <div class="nav-container">
+      <a href="/" class="nav-brand">
+        <svg viewBox="0 0 100 100">
+          <defs>
+            <linearGradient id="nav-logo-green" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#10B981" />
+              <stop offset="100%" stop-color="#059669" />
+            </linearGradient>
+            <linearGradient id="nav-logo-blue" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#3B82F6" />
+              <stop offset="100%" stop-color="#1D4ED8" />
+            </linearGradient>
+          </defs>
+          <path d="M 15,35 L 50,52 L 50,85 L 15,68 Z" fill="url(#nav-logo-green)" />
+          <path d="M 50,52 L 85,35 L 85,68 L 50,85 Z" fill="url(#nav-logo-blue)" />
+          <path d="M 50,18 L 85,35 L 50,52 L 15,35 Z" fill="#FFFFFF" stroke="#10B981" stroke-width="3" />
+          <circle cx="50" cy="35" r="5" fill="#10B981" />
+        </svg>
+        <span>Stash<span style="color: #059669;">Book</span></span>
+      </a>
+
+      <a href="/" class="nav-back-btn">
+        ← Back to App
+      </a>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="main-container">
+
+    <!-- Header Banner -->
+    <header class="hero-banner">
+      <div class="hero-badge">🔒 Legal &amp; Data Safety</div>
+      <h1 class="hero-title">Privacy Policy</h1>
+      <p class="hero-meta">
+        Application: <strong>StashBook - Smart Invoice &amp; Accounting</strong><br>
+        Developer &amp; Publisher: <strong>The Nexus Lab</strong> (support@thenexuslab.in • +91 9150001868)<br>
+        Effective Date: <strong>September 21, 2026</strong> • Status: <strong>Official &amp; Live</strong>
+      </p>
+    </header>
+
+    <!-- Policy Document Card -->
+    <article class="policy-card">
+
+      <!-- Section 1 -->
+      <section class="policy-section">
+        <h2 class="section-title"><span class="section-num">01</span> Introduction &amp; Scope</h2>
+        <p>
+          Welcome to <strong>StashBook</strong> ("we", "us", "our", or the "Application"). We provide an enterprise cloud and mobile billing platform enabling businesses, freelancers, and merchants to generate professional tax invoices, commercial price quotations, record operational expenses, track double-entry accounting records, and generate financial reports.
+        </p>
+        <p>
+          This Privacy Policy governs your use of the StashBook web portal (hosted at <code>stash-book.vercel.app</code>) and the StashBook Android mobile application (distributed via Google Play Store and official APK packages). It explains how we collect, store, process, protect, and delete your information.
+        </p>
+        <div class="highlight-box">
+          <strong>Key Commitment:</strong> We believe your financial data belongs exclusively to you. StashBook does not sell, rent, monetize, or trade your business data, client contacts, or accounting records to any third-party advertisers or data brokers.
+        </div>
+      </section>
+
+      <!-- Section 2 -->
+      <section class="policy-section">
+        <h2 class="section-title"><span class="section-num">02</span> Information We Collect</h2>
+        <p>
+          To provide invoicing and accounting capabilities, StashBook collects and processes the following categories of information:
+        </p>
+
+        <ul>
+          <li>
+            <strong>Account &amp; Authentication Credentials:</strong> When you register an account, we collect your business contact email address, user ID, and encrypted password credentials managed securely via Supabase Authentication.
+          </li>
+          <li>
+            <strong>Business &amp; Company Profile:</strong> Business legal name, trade name, business logo, tax identifiers (e.g. GSTIN, PAN, VAT, TIN), registered business address, official support email, phone number, default currency, and optional bank settlement details (bank name, account number, IFSC/routing code, SWIFT, UPI ID) used exclusively to render payment instructions on your invoices and quotation documents.
+          </li>
+          <li>
+            <strong>Commercial &amp; Financial Records:</strong> Customer/client profiles (name, phone number, email address, billing address), vendor details, product and service catalog items (SKU, description, unit price, tax rate, inventory stock quantities), invoices created, quotations, receipts, payments received, and vendor bills.
+          </li>
+          <li>
+            <strong>Device &amp; Hardware Permissions:</strong>
+            <ul>
+              <li><strong>Camera Permission:</strong> Requested solely when you explicitly use the optical vendor bill scanner feature to capture physical paper receipts and supplier bills. Photos captured are processed locally in real-time to extract bill amounts and vendor names.</li>
+              <li><strong>Storage / Media Access:</strong> Requested only to allow you to upload existing PDF receipts or business logos, and to save downloaded PDF invoices and CSV exports directly to your device's Downloads folder.</li>
+              <li><strong>Internet &amp; Network State:</strong> Required to communicate with cloud database servers (Supabase) and synchronize your accounting records across your devices.</li>
+            </ul>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Section 3 -->
+      <section class="policy-section">
+        <h2 class="section-title"><span class="section-num">03</span> How We Use Your Information</h2>
+        <p>
+          We use the information collected strictly for legitimate business and operational purposes:
+        </p>
+        <ol>
+          <li><strong>Document Generation:</strong> Rendering your customized tax invoices, quotation proposals, payment receipts, and financial statements.</li>
+          <li><strong>Business Isolation:</strong> Ensuring that each registered business user only views and accesses their own company data through strict multi-tenant row-level database policies.</li>
+          <li><strong>Dispatches &amp; Communication:</strong> Enabling you to dispatch invoices and payment links directly to your clients via WhatsApp and official Email upon your direct action.</li>
+          <li><strong>System Security &amp; Fraud Prevention:</strong> Protecting our infrastructure, preventing unauthorized access, and verifying legitimate session access.</li>
+        </ol>
+      </section>
+
+      <!-- Section 4 -->
+      <section class="policy-section">
+        <h2 class="section-title"><span class="section-num">04</span> Third-Party Service Providers &amp; Infrastructure</h2>
+        <p>
+          To deliver a modern, resilient enterprise platform, StashBook integrates with trusted cloud infrastructure providers who adhere to strict data security certifications (SOC 2, ISO 27001, GDPR):
+        </p>
+
+        <div class="table-box">
+          <table>
+            <thead>
+              <tr>
+                <th>Service Provider</th>
+                <th>Role in Architecture</th>
+                <th>Privacy &amp; Security Compliance</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Supabase Inc.</strong></td>
+                <td>PostgreSQL Cloud Database &amp; User Authentication</td>
+                <td>SOC2 Type II, ISO 27001, End-to-End TLS Encryption</td>
+              </tr>
+              <tr>
+                <td><strong>Vercel Inc.</strong></td>
+                <td>Cloud Application Hosting &amp; Serverless PDF Engine</td>
+                <td>SOC2, ISO 27001, Global Edge CDN, HTTPS Enforcement</td>
+              </tr>
+              <tr>
+                <td><strong>WhatsApp API</strong></td>
+                <td>Client Proposal Dispatch (User-initiated only)</td>
+                <td>End-to-End Encrypted Messaging (Meta)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Section 5 -->
+      <section class="policy-section">
+        <h2 class="section-title"><span class="section-num">05</span> Data Security &amp; Storage Architecture</h2>
+        <p>
+          We employ industry-standard technical and organizational security safeguards to defend your financial records:
+        </p>
+        <ul>
+          <li><strong>Encryption in Transit:</strong> All data transmitted between your device (browser or mobile app) and our cloud services is encrypted using Transport Layer Security (TLS 1.3 / HTTPS).</li>
+          <li><strong>Database Multi-Tenant Isolation:</strong> In addition to Supabase Row-Level Security (RLS), all database queries and local caches are strictly isolated by unique user and business identifiers to prevent unauthorized cross-tenant data leaks.</li>
+          <li><strong>Local Offline Vault:</strong> Sensitive business configurations and temporary caches are stored within your device's sandboxed local storage, inaccessible to other Android apps.</li>
+        </ul>
+      </section>
+
+      <!-- Section 6 -->
+      <section class="policy-section">
+        <h2 class="section-title"><span class="section-num">06</span> Data Retention &amp; User Rights (Account &amp; Data Deletion)</h2>
+        <p>
+          In full accordance with Google Play Developer Policy and global data protection laws (GDPR, CCPA, and India DPDP):
+        </p>
+        <ul>
+          <li><strong>Data Retention:</strong> We retain your business records as long as your account remains active. You may delete individual invoices, quotations, expenses, or catalog items at any time directly through the app interface.</li>
+          <li><strong>Right to Data Portability:</strong> You can export all your financial records (Invoices, Quotations, Expenses, Products, Customers, Vendors) to CSV format at any time with a single click.</li>
+          <li><strong>Account &amp; Comprehensive Data Erasure:</strong> If you wish to permanently delete your account and all associated company data from our database servers, you can initiate a deletion request from the Settings module inside the app, or send an email to <a href="mailto:support@thenexuslab.in" style="color: #2563EB; font-weight: 700; text-decoration: underline;">support@thenexuslab.in</a> with the subject line <em>"Account Deletion Request"</em>. Upon verification, all your company profile details, invoices, items, and credentials will be permanently wiped within 30 days.</li>
+        </ul>
+      </section>
+
+      <!-- Section 7 -->
+      <section class="policy-section">
+        <h2 class="section-title"><span class="section-num">07</span> Children's Privacy</h2>
+        <p>
+          StashBook is designed exclusively for commercial business operators, enterprises, and adult professionals aged 18 and older. We do not knowingly collect, solicit, or maintain personal data from children under the age of 13. If we become aware that a child under 13 has provided personal details, we will immediately delete such information from our records.
+        </p>
+      </section>
+
+      <!-- Section 8 -->
+      <section class="policy-section">
+        <h2 class="section-title"><span class="section-num">08</span> Policy Revisions</h2>
+        <p>
+          We may update this Privacy Policy periodically to reflect new product features, technological updates, or regulatory obligations. Any material modifications will be posted to this page with an updated effective date. We recommend checking this page periodically to stay informed about how we protect your information.
+        </p>
+      </section>
+
+      <!-- Section 9 -->
+      <section class="policy-section">
+        <h2 class="section-title"><span class="section-num">09</span> Contact Information &amp; Publisher Details</h2>
+        <p>
+          If you have questions, feedback, or privacy-related requests regarding this Privacy Policy or StashBook data practices, please contact our Legal &amp; Compliance Team:
+        </p>
+        <div class="contact-box">
+          <strong style="font-size: 15.5px; color: #0F172A;">Powered &amp; Developed by: The Nexus Lab</strong><br>
+          Official Support Email: <a href="mailto:support@thenexuslab.in">support@thenexuslab.in</a><br>
+          Customer Care / Mobile: <a href="tel:+919150001868">+91 9150001868</a><br>
+          Web Application: <a href="https://stash-book.vercel.app" target="_blank">https://stash-book.vercel.app</a><br>
+          Developer / Publisher: <strong>The Nexus Lab</strong>
+        </div>
+      </section>
+
+    </article>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>&copy; 2026 StashBook. All rights reserved. • <a href="/privacy">Privacy Policy</a> • <a href="/download">Download Mobile App</a> • <a href="/">Dashboard</a></p>
+    </footer>
+
+  </main>
+
+</body>
+</html>

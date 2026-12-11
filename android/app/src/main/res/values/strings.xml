@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">StashBook</string>
+    <string name="title_activity_main">StashBook</string>
+    <string name="package_name">com.stashbook.billing</string>
+    <string name="custom_url_scheme">com.stashbook.billing</string>
+</resources>
