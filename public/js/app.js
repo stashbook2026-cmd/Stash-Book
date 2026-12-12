@@ -2240,7 +2240,7 @@ class StashApp {
     try {
       const b64 = btoa(unescape(encodeURIComponent(csv)));
       if (b64.length < 3500) {
-        const csvUrl = `https://stash-book.vercel.app/api/documents/csv?filename=${encodeURIComponent(safeName)}&data=${encodeURIComponent(b64)}`;
+        const csvUrl = `https://stashbook-app.vercel.app/api/documents/csv?filename=${encodeURIComponent(safeName)}&data=${encodeURIComponent(b64)}`;
         const opened = window.open(csvUrl, '_system');
         if (opened) {
           this.showToast(`Downloading ${safeName}.csv...`, "info");

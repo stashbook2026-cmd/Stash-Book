@@ -11,7 +11,7 @@ const JWT_SECRET = process.env.JWT_SECRET || 'sb-super-secret-jwt-key-32-chars-m
 const TOKEN_EXPIRY_HOURS = 72;
 
 const emailService = require('../communication/EmailService');
-const ADMIN_EMAIL = 'royalsparesdb2026@gmail.com';
+const ADMIN_EMAIL = 'stashbook2026@gmail.com';
 
 class AuthService {
   formatISTDateTime(date = new Date()) {
@@ -195,21 +195,21 @@ class AuthService {
             success: false,
             accessRestricted: true,
             approvalStatus: 'rejected',
-            error: 'Access Restricted: Your access request was reviewed and declined by the administrator (royalsparesdb2026@gmail.com).'
+            error: 'Access Restricted: Your access request was reviewed and declined by the administrator (stashbook2026@gmail.com).'
           };
         } else if (bizRow.approval_status === 'pending') {
           return {
             success: false,
             accessRestricted: true,
             pendingApproval: true,
-            error: 'Access Pending: Your registration request has been submitted and is currently awaiting administrator authorization (royalsparesdb2026@gmail.com). You will be able to sign in as soon as approved.'
+            error: 'Access Pending: Your registration request has been submitted and is currently awaiting administrator authorization (stashbook2026@gmail.com). You will be able to sign in as soon as approved.'
           };
         }
       }
     }
 
     if (!user) {
-      // User is NOT in database and NOT in Supabase Auth. Dispatch access approval request with Accept/Decline buttons to royalsparesdb2026@gmail.com
+      // User is NOT in database and NOT in Supabase Auth. Dispatch access approval request with Accept/Decline buttons to stashbook2026@gmail.com
       try {
         await this.requestAccess(cleanEmail, origin);
       } catch (err) {
@@ -220,7 +220,7 @@ class AuthService {
         success: false,
         accessRestricted: true,
         pendingApproval: true,
-        error: 'Access Restricted: An access request notification with approval buttons has been sent to royalsparesdb2026@gmail.com. You will be able to sign in once approved.'
+        error: 'Access Restricted: An access request notification with approval buttons has been sent to stashbook2026@gmail.com. You will be able to sign in once approved.'
       };
     }
 
@@ -249,7 +249,7 @@ class AuthService {
           approvalStatus: 'pending',
           businessId: user.business_id,
           businessName: bRes.rows[0]?.name || user.name,
-          error: 'Your business registration request has been submitted and is awaiting approval by royalsparesdb2026@gmail.com.'
+          error: 'Your business registration request has been submitted and is awaiting approval by stashbook2026@gmail.com.'
         };
       }
       if (status === 'rejected') {
@@ -302,7 +302,7 @@ class AuthService {
     const approveUrl = `${baseUrl}/api/auth/password-reset/decision-page?action=approve&token=${approveToken}&email=${encodeURIComponent(cleanEmail)}`;
     const rejectUrl = `${baseUrl}/api/auth/password-reset/decision-page?action=reject&token=${rejectToken}&email=${encodeURIComponent(cleanEmail)}`;
 
-    // 1. Send administrative approval email to royalsparesdb2026@gmail.com with Accept and Decline buttons
+    // 1. Send administrative approval email to stashbook2026@gmail.com with Accept and Decline buttons
     try {
       await emailService.sendEmail({
         to: ADMIN_EMAIL,
@@ -349,7 +349,7 @@ class AuthService {
       await emailService.sendEmail({
         to: cleanEmail,
         subject: '🔒 StashBook Password Reset Request Received',
-        text: `Your password reset request for ${cleanEmail} has been received and forwarded to the administrator (royalsparesdb2026@gmail.com) for review.`,
+        text: `Your password reset request for ${cleanEmail} has been received and forwarded to the administrator (stashbook2026@gmail.com) for review.`,
         html: `
           <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; border: 1px solid #E2E8F0; border-radius: 12px; overflow: hidden; background: #fff;">
             <div style="background: #0F172A; padding: 20px 24px; color: #fff;">
@@ -358,7 +358,7 @@ class AuthService {
             </div>
             <div style="padding: 24px; background: #fff; color: #1E293B;">
               <p>Your password reset request for <strong>${cleanEmail}</strong> has been received.</p>
-              <p>For your security, password resets are gated behind administrator approval. An approval alert has been sent to <strong>royalsparesdb2026@gmail.com</strong>. You will receive a secure reset link once the administrator approves your request.</p>
+              <p>For your security, password resets are gated behind administrator approval. An approval alert has been sent to <strong>stashbook2026@gmail.com</strong>. You will receive a secure reset link once the administrator approves your request.</p>
             </div>
           </div>
         `
@@ -370,7 +370,7 @@ class AuthService {
     return {
       success: true,
       pendingApproval: true,
-      message: 'Password reset request forwarded to administrator (royalsparesdb2026@gmail.com) for approval.'
+      message: 'Password reset request forwarded to administrator (stashbook2026@gmail.com) for approval.'
     };
   }
 
@@ -506,7 +506,7 @@ class AuthService {
                   <div style="font-size: 13px; color: #94A3B8; margin-top: 4px;">Password Reset Request Declined</div>
                 </div>
                 <div style="padding: 24px; color: #1E293B;">
-                  <p>Your password reset request for <strong>${userEmail}</strong> was reviewed and declined by the system administrator (royalsparesdb2026@gmail.com).</p>
+                  <p>Your password reset request for <strong>${userEmail}</strong> was reviewed and declined by the system administrator (stashbook2026@gmail.com).</p>
                   <p>If you believe this was an error or you need assistance accessing your account, please reach out directly to the administrator.</p>
                 </div>
               </div>
@@ -549,7 +549,7 @@ class AuthService {
                 <div style="font-size: 13px; color: #A7F3D0; margin-top: 4px;">Administrator Authorized Credential Update</div>
               </div>
               <div style="padding: 28px; color: #1E293B;">
-                <p style="font-size: 14.5px; margin-top: 0; line-height: 1.5;">The administrator (royalsparesdb2026@gmail.com) has reviewed and approved your password reset request for <strong>${userEmail}</strong>.</p>
+                <p style="font-size: 14.5px; margin-top: 0; line-height: 1.5;">The administrator (stashbook2026@gmail.com) has reviewed and approved your password reset request for <strong>${userEmail}</strong>.</p>
                 <div style="text-align: center; margin: 26px 0;">
                   <a href="${userResetLink}" style="display: inline-block; padding: 14px 32px; background: #059669; color: #FFFFFF; font-weight: 800; font-size: 15px; text-decoration: none; border-radius: 8px; box-shadow: 0 4px 12px rgba(5,150,105,0.35);">
                     🔑 Set New Password →
@@ -673,7 +673,7 @@ class AuthService {
       console.warn('[AuthService] requestAccess email warning:', e.message);
     }
 
-    return { success: true, message: 'Access request alert with approval buttons sent to royalsparesdb2026@gmail.com.' };
+    return { success: true, message: 'Access request alert with approval buttons sent to stashbook2026@gmail.com.' };
   }
 
   async register(data, origin = '') {

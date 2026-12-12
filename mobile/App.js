@@ -16,7 +16,7 @@ import {
 import { WebView } from 'react-native-webview';
 import { StatusBar as ExpoStatusBar } from 'expo-status-bar';
 
-const PRODUCTION_URL = 'https://stash-book.vercel.app';
+const PRODUCTION_URL = 'https://stashbook-app.vercel.app';
 
 export default function App() {
   const webViewRef = useRef(null);
@@ -218,7 +218,7 @@ export default function App() {
               style={styles.input}
               value={inputUrl}
               onChangeText={setInputUrl}
-              placeholder="https://stash-book.vercel.app"
+              placeholder="https://stashbook-app.vercel.app"
               placeholderTextColor="#64748B"
               autoCapitalize="none"
               autoCorrect={false}

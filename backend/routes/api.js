@@ -1928,7 +1928,7 @@ async function handleApiRoute(req, res) {
     if ((method === 'POST' || method === 'GET') && (pathname === '/api/backup/email' || pathname === '/api/backup/now' || pathname === '/api/backup/trigger')) {
       const { jsonBody } = (method === 'POST') ? await getRequestBody(req) : { jsonBody: {} };
       const targetBiz = (jsonBody && jsonBody.business_id) || businessId || null;
-      const targetRecipient = (jsonBody && jsonBody.email) || process.env.BACKUP_EMAIL || 'royalsparesdb2026@gmail.com';
+      const targetRecipient = (jsonBody && jsonBody.email) || process.env.BACKUP_EMAIL || 'stashbook2026@gmail.com';
       const force = searchParams.get('force') === 'true' || Boolean(jsonBody && jsonBody.force);
       const backupResult = await dailyBackupService.triggerBackupNow({
         businessId: targetBiz,

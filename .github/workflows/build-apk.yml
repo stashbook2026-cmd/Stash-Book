@@ -91,7 +91,7 @@ jobs:
 
             ✅ PDF Download, Print, CSV Export — all working on mobile!
 
-            - **Web App**: https://stash-book.vercel.app
+            - **Web App**: https://stashbook-app.vercel.app
             - **Commit**: ${{ github.sha }}
 
             ### How to Install:

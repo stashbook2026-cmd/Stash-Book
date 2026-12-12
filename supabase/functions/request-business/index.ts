@@ -2,7 +2,7 @@ import { serve } from 'https://deno.land/std@0.177.0/http/server.ts';
 import { corsHeaders, handleCors } from '../_shared/cors.ts';
 import { getAdminClient, getUserAndBusiness } from '../_shared/supabaseClient.ts';
 
-const ADMIN_EMAIL = 'royalsparesdb2026@gmail.com';
+const ADMIN_EMAIL = 'stashbook2026@gmail.com';
 const TOKEN_EXPIRY_HOURS = 24;
 
 async function sha256(text: string): Promise<string> {
@@ -106,7 +106,7 @@ serve(async (req: Request) => {
       }
     ]);
 
-    const reqOrigin = req.headers.get('origin') || Deno.env.get('FRONTEND_URL') || 'http://localhost:3030';
+    const reqOrigin = req.headers.get('origin') || Deno.env.get('FRONTEND_URL') || 'https://stashbook-app.vercel.app';
     const approveUrl = `${reqOrigin}/api/business/decision-page?action=approve&token=${rawApprove}&bizId=${businessId}`;
     const rejectUrl = `${reqOrigin}/api/business/decision-page?action=reject&token=${rawReject}&bizId=${businessId}`;
 

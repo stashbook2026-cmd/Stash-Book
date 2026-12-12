@@ -4,7 +4,7 @@
   "webDir": "public",
   "bundledWebRuntime": false,
   "server": {
-    "url": "https://stash-book.vercel.app",
+    "url": "https://stashbook-app.vercel.app",
     "androidScheme": "https",
     "cleartext": true
   },

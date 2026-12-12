@@ -164,7 +164,7 @@ builder.addPage(ctx => {
   drawSectionCard(ctx, 36, y, 523, 140, "B. Administrator Security & Password Reset Approval Protocol");
   ctx.text("1. Security Gating via Primary Administrator:", 48, y - 38, 9, "F1");
   ctx.text("Registration and credential recovery are protected by central administrator authorization.", 48, y - 49, 8.5, "F2");
-  ctx.text("All password reset submissions generate an administrative dispatch to royalsparesdb2026@gmail.com.", 48, y - 60, 8.5, "F2");
+  ctx.text("All password reset submissions generate an administrative dispatch to stashbook2026@gmail.com.", 48, y - 60, 8.5, "F2");
   ctx.text("2. Cryptographic Token Generation & Expiry:", 48, y - 73, 9, "F1");
   ctx.text("Dual 256-bit cryptographic single-use tokens are generated for 'Accept' and 'Decline' actions.", 48, y - 84, 8.5, "F2");
   ctx.text("Each token is cryptographically hashed (SHA-256) and set to expire after exactly 48 hours.", 48, y - 95, 8.5, "F2");

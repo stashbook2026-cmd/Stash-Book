@@ -18,7 +18,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Contents 10 0 R /Resources << /ProcSet [/PDF /Text] /Font << /F1 11 0 R /F2 12 0 R >> >> >>
 endobj
 7 0 obj
-<< /Length 4871 >>
+<< /Length 4867 >>
 stream
 q
 1 1 1 rg
@@ -59,7 +59,7 @@ BT /F2 8.5 Tf 0.06 0.09 0.16 rg 48 581 Td (Active state is synchronized seamless
 BT /F1 9.5 Tf 0.09 0.16 0.28 rg 46 535 Td (  B. Administrator Security & Password Reset Approval Protocol) Tj ET
 BT /F1 9 Tf 0.06 0.09 0.16 rg 48 512 Td (1. Security Gating via Primary Administrator:) Tj ET
 BT /F2 8.5 Tf 0.06 0.09 0.16 rg 48 501 Td (Registration and credential recovery are protected by central administrator authorization.) Tj ET
-BT /F2 8.5 Tf 0.06 0.09 0.16 rg 48 490 Td (All password reset submissions generate an administrative dispatch to royalsparesdb2026@gmail.com.) Tj ET
+BT /F2 8.5 Tf 0.06 0.09 0.16 rg 48 490 Td (All password reset submissions generate an administrative dispatch to stashbook2026@gmail.com.) Tj ET
 BT /F1 9 Tf 0.06 0.09 0.16 rg 48 477 Td (2. Cryptographic Token Generation & Expiry:) Tj ET
 BT /F2 8.5 Tf 0.06 0.09 0.16 rg 48 466 Td (Dual 256-bit cryptographic single-use tokens are generated for 'Accept' and 'Decline' actions.) Tj ET
 BT /F2 8.5 Tf 0.06 0.09 0.16 rg 48 455 Td (Each token is cryptographically hashed \(SHA-256\) and set to expire after exactly 48 hours.) Tj ET
@@ -324,13 +324,13 @@ xref
 0000000465 00000 n 
 0000000631 00000 n 
 0000000798 00000 n 
-0000005723 00000 n 
-0000010248 00000 n 
-0000014990 00000 n 
-0000019531 00000 n 
-0000019634 00000 n 
+0000005719 00000 n 
+0000010244 00000 n 
+0000014986 00000 n 
+0000019527 00000 n 
+0000019630 00000 n 
 trailer
 << /Size 13 /Root 1 0 R >>
 startxref
-19732
+19728
 %%EOF

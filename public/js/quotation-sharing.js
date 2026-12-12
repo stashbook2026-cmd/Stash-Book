@@ -313,9 +313,9 @@ StashBook Commercial Team`;
     try {
       const b64Data = btoa(unescape(encodeURIComponent(JSON.stringify(cleanDoc))));
       const b64Biz = btoa(unescape(encodeURIComponent(JSON.stringify(cleanBiz))));
-      directPdfUrl = `https://stash-book.vercel.app/api/documents/pdf?type=quotation&data=${encodeURIComponent(b64Data)}&business=${encodeURIComponent(b64Biz)}`;
+      directPdfUrl = `https://stashbook-app.vercel.app/api/documents/pdf?type=quotation&data=${encodeURIComponent(b64Data)}&business=${encodeURIComponent(b64Biz)}`;
     } catch (_) {
-      directPdfUrl = `https://stash-book.vercel.app/api/documents/pdf?type=quotation&id=${encodeURIComponent(est.estimateNumber || est.id)}`;
+      directPdfUrl = `https://stashbook-app.vercel.app/api/documents/pdf?type=quotation&id=${encodeURIComponent(est.estimateNumber || est.id)}`;
     }
 
     // ─────────────────────────────────────────────────────────────

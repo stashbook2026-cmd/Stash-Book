@@ -15,19 +15,19 @@ if (config && typeof config.reloadEnv === 'function') {
   config.reloadEnv();
 }
 
-const DEFAULT_CLOUD_DB = 'postgresql://postgres.zrpchnadazzryovzhiwe:RoyalSpares%402026@aws-0-ap-northeast-1.pooler.supabase.com:6543/postgres';
+const DEFAULT_CLOUD_DB = '';
 
 let rawConnStr = (process.env.DATABASE_URL && process.env.DATABASE_URL.trim()) || 
   (process.env.DB_HOST && process.env.DB_HOST !== 'localhost' ? 
     `postgresql://${process.env.DB_USER || 'postgres'}:${encodeURIComponent(process.env.DB_PASSWORD || '')}@${process.env.DB_HOST}:${process.env.DB_PORT || '5432'}/${process.env.DB_NAME || 'stashbook'}` : 
     DEFAULT_CLOUD_DB);
 
-// Automatically translate IPv6-only direct Supabase host to IPv4-compatible connection pooler
-if (rawConnStr.includes('db.zrpchnadazzryovzhiwe.supabase.co')) {
+// Automatically translate IPv6-only direct Supabase host to IPv4-compatible connection pooler (port 6543)
+if (rawConnStr.includes('db.vlqgsudxkxgrcnkdneux.supabase.co')) {
   rawConnStr = rawConnStr
-    .replace('db.zrpchnadazzryovzhiwe.supabase.co:5432', 'aws-0-ap-northeast-1.pooler.supabase.com:6543')
-    .replace('db.zrpchnadazzryovzhiwe.supabase.co', 'aws-0-ap-northeast-1.pooler.supabase.com:6543')
-    .replace('postgres:RoyalSpares', 'postgres.zrpchnadazzryovzhiwe:RoyalSpares');
+    .replace('db.vlqgsudxkxgrcnkdneux.supabase.co:5432', 'aws-1-eu-west-1.pooler.supabase.com:6543')
+    .replace('db.vlqgsudxkxgrcnkdneux.supabase.co', 'aws-1-eu-west-1.pooler.supabase.com:6543')
+    .replace('postgresql://postgres:', 'postgresql://postgres.vlqgsudxkxgrcnkdneux:');
 }
 
 const connectionString = rawConnStr;

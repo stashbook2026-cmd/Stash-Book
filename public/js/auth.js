@@ -259,7 +259,7 @@ class AuthStudio {
         return;
       }
       if (businessProfile.approval_status === 'pending') {
-        this.renderPendingApprovalScreen(businessProfile.name || 'Your Business', 'Your access request has been submitted and is awaiting approval by royalsparesdb2026@gmail.com.');
+        this.renderPendingApprovalScreen(businessProfile.name || 'Your Business', 'Your access request has been submitted and is awaiting approval by stashbook2026@gmail.com.');
         return;
       }
     }
@@ -708,14 +708,14 @@ class AuthStudio {
               return;
             }
 
-            // Dispatch instant access notification to royalsparesdb2026@gmail.com
+            // Dispatch instant access notification to stashbook2026@gmail.com
             if (window.apiClient && typeof window.apiClient.requestAccess === 'function') {
               window.apiClient.requestAccess(cleanEmail).catch(() => {});
             }
 
             this.renderAccessRestrictedScreen(
               cleanEmail,
-              'Access Restricted: Only pre-approved accounts created in Supabase are authorized to sign in. An access request notification has been sent to royalsparesdb2026@gmail.com. You will be able to sign in once approved.'
+              'Access Restricted: Only pre-approved accounts created in Supabase are authorized to sign in. An access request notification has been sent to stashbook2026@gmail.com. You will be able to sign in once approved.'
             );
             return;
           }
@@ -754,7 +754,7 @@ class AuthStudio {
               return;
             }
             if (existingBizData.approval_status === 'pending') {
-              this.renderPendingApprovalScreen(existingBizData.name || 'Your Business', 'Your access request has been submitted and is awaiting approval by royalsparesdb2026@gmail.com.');
+              this.renderPendingApprovalScreen(existingBizData.name || 'Your Business', 'Your access request has been submitted and is awaiting approval by stashbook2026@gmail.com.');
               return;
             }
           }
@@ -1151,7 +1151,7 @@ class AuthStudio {
           </div>
           <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
             <span>Administrator:</span>
-            <span style="color: #10B981; font-weight: 600;">royalsparesdb2026@gmail.com</span>
+            <span style="color: #10B981; font-weight: 600;">stashbook2026@gmail.com</span>
           </div>
           <div style="display: flex; justify-content: space-between;">
             <span>Notification Link:</span>
@@ -1206,7 +1206,7 @@ class AuthStudio {
     try {
       // Route EXCLUSIVELY through backend admin approval workflow.
       // Do NOT call Supabase resetPasswordForEmail directly —
-      // all password resets must be approved by royalsparesdb2026@gmail.com first.
+      // all password resets must be approved by stashbook2026@gmail.com first.
       if (window.apiClient?.forgotPassword) {
         await window.apiClient.forgotPassword(email);
       }
@@ -1355,7 +1355,7 @@ class AuthStudio {
           </div>
           <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
             <span>Approval Administrator:</span>
-            <span style="color: #10B981; font-weight: 600;">royalsparesdb2026@gmail.com</span>
+            <span style="color: #10B981; font-weight: 600;">stashbook2026@gmail.com</span>
           </div>
           <div style="display: flex; justify-content: space-between;">
             <span>Status:</span>
@@ -1413,7 +1413,7 @@ class AuthStudio {
       authScreen.appendChild(card);
     }
 
-    const msg = customMessage || 'Access Restricted: This account does not exist or is not authorized. An access request notification has been sent to royalsparesdb2026@gmail.com.';
+    const msg = customMessage || 'Access Restricted: This account does not exist or is not authorized. An access request notification has been sent to stashbook2026@gmail.com.';
 
     card.innerHTML = `
       <div style="background: rgba(30, 41, 59, 0.98); border: 1.5px solid rgba(239, 68, 68, 0.4); border-radius: 16px; max-width: 480px; width: 100%; padding: 36px 28px; text-align: center; box-shadow: 0 20px 40px rgba(0,0,0,0.5); backdrop-filter: blur(12px); box-sizing: border-box; margin: auto;">
@@ -1435,7 +1435,7 @@ class AuthStudio {
           </div>
           <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
             <span>Approval Administrator:</span>
-            <span style="color: #10B981; font-weight: 600;">royalsparesdb2026@gmail.com</span>
+            <span style="color: #10B981; font-weight: 600;">stashbook2026@gmail.com</span>
           </div>
           <div style="display: flex; justify-content: space-between;">
             <span>Status:</span>

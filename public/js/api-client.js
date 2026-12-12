@@ -3539,7 +3539,7 @@ class ApiClient {
     // 2. Direct registration without admin approval is strictly disabled
     return {
       success: false,
-      error: 'Direct user registration is restricted. Accounts must be approved and provisioned by royalsparesdb2026@gmail.com.'
+      error: 'Direct user registration is restricted. Accounts must be approved and provisioned by stashbook2026@gmail.com.'
     };
   }
 

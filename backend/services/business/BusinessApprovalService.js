@@ -5,14 +5,14 @@
  * - 24-hour expiration
  * - Two-step confirmation screen (opening link does not execute action immediately)
  * - Atomic database execution to prevent race conditions
- * - Administrator notification dispatched to royalsparesdb2026@gmail.com
+ * - Administrator notification dispatched to stashbook2026@gmail.com
  */
 
 const crypto = require('crypto');
 const db = require('../../db');
 const emailService = require('../communication/EmailService');
 
-const ADMIN_EMAIL = 'royalsparesdb2026@gmail.com';
+const ADMIN_EMAIL = 'stashbook2026@gmail.com';
 const TOKEN_EXPIRY_MS = 24 * 60 * 60 * 1000; // 24 hours
 
 class BusinessApprovalService {
@@ -83,7 +83,7 @@ class BusinessApprovalService {
     });
 
     // Build decision links
-    const baseUrl = origin || process.env.FRONTEND_URL || 'http://localhost:3030';
+    const baseUrl = origin || process.env.FRONTEND_URL || 'https://stashbook-app.vercel.app';
     const approveUrl = `${baseUrl}/api/business/decision-page?action=approve&token=${approveToken}&bizId=${businessId}`;
     const rejectUrl = `${baseUrl}/api/business/decision-page?action=reject&token=${rejectToken}&bizId=${businessId}`;
 
